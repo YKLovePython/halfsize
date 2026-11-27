@@ -108,6 +108,21 @@ tr:last-child td { border-bottom: 0; }
 .platforms a:hover { border-color: var(--accent); text-decoration: none; }
 .platforms b { color: var(--accent); font-variant-numeric: tabular-nums; }
 
+.cta { margin: 60px 0 0; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(182, 243, 106, .055), transparent 65%), var(--panel); }
+.cta-kicker { margin: 0 0 12px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.cta-cmd { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+.cta-cmd code { flex: 1 1 auto; min-width: 0; background: none; border: 0; padding: 0; color: var(--text); font-size: 13.5px; overflow-x: auto; white-space: nowrap; }
+.cta-copy { flex: none; font: inherit; font-size: 13px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.cta-copy:hover { color: var(--text); border-color: #39404e; }
+.cta-copy[data-done] { color: var(--accent); border-color: var(--accent); }
+.cta-note { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.cta-links .button { font-size: 14px; padding: 10px 16px; }
+@media (max-width: 460px) {
+  .cta-cmd { flex-wrap: wrap; }
+  .cta-copy { margin-left: auto; }
+}
+
 footer.site { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 22px; color: var(--dim); font-size: 13.5px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 footer.site a { color: var(--muted); }
 

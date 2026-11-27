@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <sub>已被 <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> 收录 · npm 累计下载 2,500+ 次</sub>
+  <sub>已被 <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> 收录 · npm 累计下载 3,000+ 次</sub>
 </p>
 
 <p align="center">
