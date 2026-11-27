@@ -95,7 +95,7 @@ still looks right"** is the part every tool makes you guess at.
 ### Windows, without Node.js
 
 Download **[`halfsize-0.2.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip)**
-(82 MB, includes FFmpeg), unzip it anywhere, and run:
+(84 MB, includes FFmpeg), unzip it anywhere, and run:
 
 ```bat
 halfsize.exe video.mp4 --to 25mb

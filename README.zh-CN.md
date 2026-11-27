@@ -92,7 +92,7 @@ npx halfsize 婚礼.mp4 --to 25mb
 ### Windows：不需要 Node.js
 
 下载 **[`halfsize-0.2.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip)**
-（82 MB，已包含 FFmpeg），解压到任意目录，然后：
+（84 MB，已包含 FFmpeg），解压到任意目录，然后：
 
 ```bat
 halfsize.exe 视频.mp4 --to 25mb
