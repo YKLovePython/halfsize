@@ -121,7 +121,7 @@
       </tbody>
     </table>
   </div>
-  <p>VMAF is measured against the source at the midpoint; SSIM at three points. Above 90 reads as “looks the same”, 80–90 as “slight softening”, 70–80 as “visible loss”.</p>
+  <p>VMAF is measured against the source at the midpoint, with the output scaled back to source resolution; SSIM at three points. Above 90 reads as “looks the same”, 80–90 as “slight softening”, 70–80 as “visible loss”.</p>
 
   <div class="callout">
     <p><b>Longer video needs a lower resolution.</b> A 10-minute clip at 20 MB has 0.25 Mbps. The tool will drop to 360p or 240p and report visible loss. That is not a bug; it is the arithmetic. Cut the clip if quality matters.</p>
@@ -152,7 +152,7 @@
     <details><summary>Why is the output smaller than 20 MB?</summary><p>Container overhead and bitrate variance are hard to predict exactly, so the tool leaves a small safety margin. Use <code>--to 20.4mb</code> if you want to push closer.</p></details>
     <details><summary>Will the result still look good?</summary><p>It prints VMAF and SSIM with a plain-language verdict. For a one-minute clip at 20 MB, the measured result was VMAF 88.3: slight softening, not a visible mess.</p></details>
     <details><summary>Can I do 1080p at 20 MB?</summary><p>You can force it with <code>--no-downscale</code>, but 720p usually looks better at the same bitrate. Try <code>--dry-run</code> to see the plan first.</p></details>
-    <details><summary>Does it work without Node.js?</summary><p>The CLI is distributed through npm and needs Node.js 18+. FFmpeg itself is bundled automatically.</p></details>
+    <details><summary>Does it work without Node.js?</summary><p>On Windows, yes. Download <code>halfsize-0.2.0-win-x64-full.zip</code> from the releases page and run <code>halfsize.exe</code>; Node.js is not needed. On macOS and Linux the npm install needs Node.js 18+. FFmpeg is bundled either way.</p></details>
   </div>
 
   <h2>Platform guides</h2>

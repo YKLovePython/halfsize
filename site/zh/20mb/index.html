@@ -119,7 +119,7 @@
       </tbody>
     </table>
   </div>
-  <p>VMAF 90 以上看起来一样，80–90 轻微变软，70–80 能看出损失。</p>
+  <p>VMAF 在中间点对着源片测量，测量前会把输出放大回源分辨率，所以降分辨率的损失也算在里面。90 以上看起来一样，80–90 轻微变软，70–80 能看出损失。</p>
 
   <div class="callout">
     <p><b>视频越长，分辨率只能越低。</b>10 分钟压到 20 MB，视频码率只有 0.25 Mbps，工具会降到 360p 甚至 240p，并如实报告「能看出损失」。这不是 bug，是算术。在意画质就剪短。</p>
@@ -150,7 +150,7 @@
     <details><summary>为什么输出比 20 MB 小？</summary><p>容器开销和码率波动很难精确预测，所以留了安全余量。想更贴近上限可以用 <code>--to 20.4mb</code>。</p></details>
     <details><summary>画质还能看吗？</summary><p>工具会给出 VMAF、SSIM 和人话结论。一分钟视频压到 20 MB 的实测是 VMAF 88.3，属于轻微变软。</p></details>
     <details><summary>能压 1080p 吗？</summary><p>加 <code>--no-downscale</code> 可以，但同码率下通常不如 720p。先用 <code>--dry-run</code> 看看方案。</p></details>
-    <details><summary>不装 Node.js 能用吗？</summary><p>命令行版通过 npm 分发，需要 Node.js 18+；FFmpeg 会自动处理。</p></details>
+    <details><summary>不装 Node.js 能用吗？</summary><p>Windows 能。去 releases 页面下载 <code>halfsize-0.2.0-win-x64-full.zip</code>，解压后直接运行 <code>halfsize.exe</code>，不需要 Node.js。macOS 和 Linux 走 npm，需要 Node.js 18+。两种方式都会带好 FFmpeg。</p></details>
   </div>
 
   <h2>分平台教程</h2>

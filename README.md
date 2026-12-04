@@ -268,7 +268,8 @@ Same 60-second 1080p clip, default settings, measured on a normal laptop:
 | 5 MB | 4.93 MB | 640×360 | 0.55 Mbps | 72.0 | visible loss |
 
 Source: 60 s, 1920×1080, 30 fps, 18 Mbps H.264 (136 MB). VMAF is measured against the
-source at the midpoint, SSIM at three points. Real numbers move with content: a talking head
+source at the midpoint, after scaling the output back up to the source resolution, so the
+resolution drop counts. SSIM at three points. Real numbers move with content: a talking head
 does much better than confetti.
 
 At 20 MB the tool picked 720p on purpose. Sixty seconds of 1080p at 2.4 Mbps looks worse than

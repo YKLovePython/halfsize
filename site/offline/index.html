@@ -161,7 +161,7 @@
   <h2>FAQ</h2>
   <div class="faq">
     <details><summary>Does it phone home?</summary><p>No analytics, no telemetry, no update check. The source is on GitHub; you can read it or run it behind a firewall.</p></details>
-    <details><summary>Does it need Node.js?</summary><p>Yes, Node.js 18 or newer. FFmpeg itself is bundled, so you do not need to install or configure it.</p></details>
+    <details><summary>Does it need Node.js?</summary><p>Not on Windows: the release page has a single <code>halfsize.exe</code> with FFmpeg inside. On macOS and Linux the npm install needs Node.js 18 or newer. Either way you do not install or configure FFmpeg yourself.</p></details>
     <details><summary>Which platforms?</summary><p>Windows 10/11, macOS and Linux. The same command works on all three.</p></details>
     <details><summary>Can I use it in a script or CI?</summary><p>Yes. <code>--json</code> prints a machine-readable result and <code>--dry-run</code> prints the plan without encoding.</p></details>
     <details><summary>Is the web UI a cloud service?</summary><p>No. <code>npx halfsize --web</code> starts a server on 127.0.0.1 that only your machine can reach.</p></details>

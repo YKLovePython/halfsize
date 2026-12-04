@@ -170,7 +170,7 @@
     <li><b>不用显卡编码。</b> NVENC/QSV/AMF 快得多，但码率控制更松、两遍 ABR 不等价，固定字节预算下画面更软。
         要画质优先，同一台机器上 <code>ffmpeg -crf</code> 比 halfsize 的两遍更快，这是明摆着的取舍。</li>
     <li><b>不输出 HDR。</b> HDR 片源是有意转成 SDR 的。8-bit 像素挂着 HDR 标签，正是手机视频压完发灰的原因。</li>
-    <li><b>需要 Node.js 18+。</b> FFmpeg 是子进程，得有个 Node 运行时，所以用 <code>npx</code> 安装。</li>
+    <li><b>npm 安装需要 Node.js 18+。</b> FFmpeg 是子进程，npm 版得有个 Node 运行时；Windows 的 <code>.exe</code> 自带运行时，不用装 Node.js。</li>
   </ul>
 
   <h2>按场景选</h2>

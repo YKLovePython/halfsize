@@ -181,7 +181,7 @@
       </tbody>
     </table>
   </div>
-  <p class="small">源片：60 秒、1920×1080、30fps、18 Mbps H.264（136 MB）。VMAF 在中间点对着源片测量，SSIM 取三个采样点。实际数字随内容变化。</p>
+  <p class="small">源片：60 秒、1920×1080、30fps、18 Mbps H.264（136 MB）。VMAF 在中间点对着源片测量，测量前会把输出放大回源分辨率，所以降分辨率的损失也算在里面；SSIM 取三个采样点。实际数字随内容变化。</p>
 
   <div class="callout">
     <p><b>为什么看 VMAF？</b>它是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更接近人眼判断。</p>

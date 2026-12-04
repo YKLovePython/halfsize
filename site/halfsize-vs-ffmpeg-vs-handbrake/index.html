@@ -188,8 +188,9 @@
         two passes — that is the trade.</li>
     <li><b>No HDR output.</b> HDR input is converted to SDR on purpose. Keeping HDR tags on 8-bit
         pixels is what makes phone videos look grey after compression.</li>
-    <li><b>Node.js 18+.</b> It runs FFmpeg as a subprocess and needs a Node runtime to do it, which is
-        why <code>npx</code> is the install.</li>
+    <li><b>Node.js 18+ for the npm install.</b> It runs FFmpeg as a subprocess and needs a Node
+        runtime, which is why <code>npx</code> is the install. The Windows <code>.exe</code> carries
+        its own runtime, so it needs no Node.js.</li>
   </ul>
 
   <h2>Pick by situation</h2>

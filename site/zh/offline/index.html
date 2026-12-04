@@ -157,7 +157,7 @@
   <h2>常见问题</h2>
   <div class="faq">
     <details><summary>会偷偷联网吗？</summary><p>没有统计、没有遥测、没有更新检查。源码在 GitHub，可以自己审计，也可以在防火墙后面运行。</p></details>
-    <details><summary>需要装 Node.js 吗？</summary><p>需要 Node.js 18 或更高版本。FFmpeg 已经内置，不用自己编译或配置。</p></details>
+    <details><summary>需要装 Node.js 吗？</summary><p>Windows 不需要，releases 页面有一个自带 FFmpeg 的 <code>halfsize.exe</code>。macOS 和 Linux 走 npm，需要 Node.js 18 或更高版本。两种方式都不用自己编译或配置 FFmpeg。</p></details>
     <details><summary>支持哪些系统？</summary><p>Windows 10/11、macOS、Linux，命令完全一样。</p></details>
     <details><summary>能写进脚本或 CI 吗？</summary><p>可以。<code>--json</code> 输出机器可读结果，<code>--dry-run</code> 只打印方案不编码。</p></details>
     <details><summary>网页界面是云服务吗？</summary><p>不是。<code>npx halfsize --web</code> 只在 127.0.0.1 起一个本机服务，外网访问不到。</p></details>
