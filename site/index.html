@@ -95,8 +95,8 @@
 <main>
   <h1>Compress any video to <em>any size</em>.<br><em>Keep the quality.</em></h1>
   <p class="lede">
-    One command. It computes the bitrate, picks the resolution that actually fits, encodes twice,
-    then measures the result with <b>VMAF</b> and <b>SSIM</b> so you know whether the picture survived.
+    You give it a size. It works out the bitrate, picks a resolution that fits, encodes twice,
+    then measures the result with <b>VMAF</b> and <b>SSIM</b>.
     Everything runs on your machine.
   </p>
   <div class="actions">
@@ -105,7 +105,7 @@
   </div>
   <p class="small">As featured in <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> · 3,000+ downloads on npm</p>
   <p class="new">
-  <b>New in 0.2.0</b> — Windows users get one <code>halfsize.exe</code> with the CLI, the local web app
+  <b>New in 0.2.0:</b> Windows users get one <code>halfsize.exe</code> with the CLI, the local web app
   and the MCP server inside, and no Node.js to install.
   <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">Release notes</a>
   </p>
@@ -154,7 +154,7 @@
       <p>It walks a ladder from your source size down to 240p and picks the largest frame the bits can carry.</p>
     </div>
     <div class="card">
-      <h3>Proof, not vibes</h3>
+      <h3>Quality you can check</h3>
       <p>SSIM at three points and VMAF at the midpoint, compared against thresholds and printed in plain language.</p>
     </div>
     <div class="card">
@@ -165,11 +165,11 @@
 
   <h2 id="how">How it works</h2>
   <ol>
-    <li><b>Probe.</b> Duration, resolution, frame rate, audio bitrate, rotation and HDR metadata.</li>
-    <li><b>Budget.</b> Total bitrate = target bytes × 8 ÷ duration, minus audio and container overhead.</li>
-    <li><b>Pick a resolution.</b> The largest rung of the ladder that fits the bits-per-pixel target (H.264 0.072 bpp, H.265 0.045 bpp).</li>
-    <li><b>Encode twice.</b> Two-pass <code>libx264</code> or <code>libx265</code>, <code>yuv420p</code>, AAC, <code>+faststart</code>.</li>
-    <li><b>Prove it.</b> Sample the output and report VMAF and SSIM with a verdict.</li>
+    <li>Read duration, resolution, frame rate, audio bitrate, rotation and HDR metadata.</li>
+    <li>Total bitrate = target bytes × 8 ÷ duration, minus audio and container overhead.</li>
+    <li>Pick the largest rung of the resolution ladder that fits the bits-per-pixel target (H.264 0.072 bpp, H.265 0.045 bpp).</li>
+    <li>Encode twice with <code>libx264</code> or <code>libx265</code>: <code>yuv420p</code>, AAC, <code>+faststart</code>.</li>
+    <li>Sample the output and report VMAF and SSIM with a verdict.</li>
   </ol>
 
   <h2 id="quality">What each size costs</h2>
@@ -188,7 +188,7 @@
   <p class="small">Source: 60 s, 1920×1080, 30 fps, 18 Mbps H.264 (136 MB). VMAF is measured at the midpoint against the source; SSIM at three points. Real numbers move with content.</p>
 
   <div class="callout">
-    <p><b>Why VMAF?</b> It is Netflix's perceptual metric and tracks human judgement far better than PSNR or bitrate. It is not magic, but it is a much better answer than “trust me”.</p>
+    <p><b>Why VMAF?</b> It is Netflix's perceptual metric and tracks human judgement far better than PSNR or bitrate.</p>
   </div>
 
   <h2 id="web">Prefer a UI? It has one.</h2>

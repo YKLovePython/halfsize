@@ -94,8 +94,8 @@
 <main>
   <h1>把任何视频压缩成<em>任意大小</em>。<br><em>并且画质不变。</em></h1>
   <p class="lede">
-    一条命令。它先算出码率，挑一个真正塞得下的分辨率，编码两遍，最后用 <b>VMAF</b> 和
-    <b>SSIM</b> 测一遍，告诉你画质到底掉了多少。全程在你自己的电脑上完成。
+    你给一个目标大小。它先算出码率，挑一个真正塞得下的分辨率，编码两遍，最后用 <b>VMAF</b> 和
+    <b>SSIM</b> 测一遍，告诉你画质掉了多少。全程在你自己的电脑上完成。
   </p>
   <div class="actions">
     <a class="button" href="https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip">下载 Windows 版（.exe）</a>
@@ -103,7 +103,7 @@
   </div>
   <p class="small">已被 <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> 收录 · npm 累计下载 3,000+ 次</p>
   <p class="new">
-    <b>0.2.0 更新</b> — Windows 用户只下一个 <code>halfsize.exe</code>：命令行、本地网页版、MCP 服务都在里面，不用装 Node.js。
+    <b>0.2.0 更新：</b>Windows 用户只下一个 <code>halfsize.exe</code>：命令行、本地网页版、MCP 服务都在里面，不用装 Node.js。
     <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">更新说明</a>
   </p>
 
@@ -150,7 +150,7 @@
       <p>从原分辨率一档档往下试，挑出这些比特能撑住的最大画面。</p>
     </div>
     <div class="card">
-      <h3>给出证据，不靠感觉</h3>
+      <h3>画质可以核对</h3>
       <p>三个采样点算 SSIM，中点算 VMAF，再翻译成一句人话结论。</p>
     </div>
     <div class="card">
@@ -161,11 +161,11 @@
 
   <h2 id="how">它怎么工作</h2>
   <ol>
-    <li><b>探测。</b>读取时长、分辨率、帧率、音频码率、旋转信息和 HDR 标记。</li>
-    <li><b>算预算。</b>总码率 = 目标字节 × 8 ÷ 时长，再减掉音频和容器开销。</li>
-    <li><b>选分辨率。</b>按每像素比特数目标（H.264 0.072 bpp，H.265 0.045 bpp）挑最大的一档。</li>
-    <li><b>编码两遍。</b><code>libx264</code> 或 <code>libx265</code>，<code>yuv420p</code>、AAC、<code>+faststart</code>。</li>
-    <li><b>证明。</b>采样测量，给出 VMAF、SSIM 和一句结论。</li>
+    <li>读取时长、分辨率、帧率、音频码率、旋转信息和 HDR 标记。</li>
+    <li>总码率 = 目标字节 × 8 ÷ 时长，再减掉音频和容器开销。</li>
+    <li>按每像素比特数目标（H.264 0.072 bpp，H.265 0.045 bpp）挑最大的一档分辨率。</li>
+    <li>用 <code>libx264</code> 或 <code>libx265</code> 编码两遍，输出 <code>yuv420p</code>、AAC、<code>+faststart</code>。</li>
+    <li>采样测量，给出 VMAF、SSIM 和一句结论。</li>
   </ol>
 
   <h2 id="quality">各档大小到底损失多少画质</h2>
@@ -184,7 +184,7 @@
   <p class="small">源片：60 秒、1920×1080、30fps、18 Mbps H.264（136 MB）。VMAF 在中间点对着源片测量，SSIM 取三个采样点。实际数字随内容变化。</p>
 
   <div class="callout">
-    <p><b>为什么看 VMAF？</b>它是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更接近人眼判断。它不是魔法，但比「相信我」靠谱得多。</p>
+    <p><b>为什么看 VMAF？</b>它是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更接近人眼判断。</p>
   </div>
 
   <h2 id="web">不想敲命令？有网页界面</h2>

@@ -5,12 +5,12 @@
 <h1 align="center">halfsize</h1>
 
 <p align="center">
-  <b>把任何视频压缩成任意大小，并且画质不变。全程本地。</b>
+  <b>把任何视频压缩成任意大小，并且画质不变。</b>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/halfsize"><img alt="npm" src="https://img.shields.io/npm/v/halfsize?color=b6f36a"></a>
-  <a href="https://www.npmjs.com/package/halfsize"><img alt="downloads" src="https://img.shields.io/npm/dm/halfsize?color=b6f36a"></a>
+  <a href="https://www.npmjs.com/package/halfsize"><img alt="downloads" src="https://img.shields.io/npm/dt/halfsize?color=b6f36a"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-b6f36a"></a>
   <a href="https://github.com/YKLovePython/halfsize/actions/workflows/test.yml"><img alt="tests" src="https://github.com/YKLovePython/halfsize/actions/workflows/test.yml/badge.svg"></a>
   <img alt="node" src="https://img.shields.io/badge/node-%3E%3D18-b6f36a">
@@ -27,18 +27,19 @@
 </p>
 
 <p align="center">
-  <sub>已被 <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> 收录 · npm 累计下载 3,000+ 次</sub>
+  <sub>已被 <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> 收录</sub>
 </p>
 
 <p align="center">
-  <b>0.2.0 更新：</b>Windows 用户现在只下一个 <code>halfsize.exe</code> 就能用，不用装 Node.js、不用 npm、不用安装程序——命令行、本地网页版、MCP 服务都在一个文件里。
+  <b>0.2.0 更新：</b>Windows 用户现在只下一个 <code>halfsize.exe</code> 就能用，不用装 Node.js，不用 npm，
+  也不用安装程序。命令行、本地网页版、MCP 服务都在一个文件里。
   <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">更新说明</a>
 </p>
 
 ---
 
-微信和 Discord 都只让发 **20 MB**，邮件也大多卡在 **20 MB**。
-于是你打开剪辑软件，猜一个码率，导出，看一眼大小，再导一次——最后还是不知道画质到底掉了多少。
+微信和 Discord 都只让发 **20 MB**，邮件也差不多。
+你打开剪辑软件，猜一个码率，导出，看一眼大小，再导一次，最后还是不知道画质掉了多少。
 
 `halfsize` 把这件事变成一行命令：
 
@@ -46,8 +47,8 @@
 npx halfsize 婚礼.mp4 --to 25mb
 ```
 
-它会算码率、挑一个真正塞得下的分辨率、做两遍编码，最后用 **SSIM** 和 **VMAF** 测给你看：
-画质到底还在不在。
+它自己算码率、挑一个塞得下的分辨率、做两遍编码，最后用 **SSIM** 和 **VMAF** 测一遍，
+把压缩的代价写成数字。
 
 ```
   halfsize 0.2.0
@@ -71,13 +72,13 @@ npx halfsize 婚礼.mp4 --to 25mb
 
 ## 为什么做这个
 
-「把视频变小」早就有人解决了。真正没人做好的是：**「刚好塞进 20 MB，然后告诉我画质还行不行」**。
+把视频压小不难。难的是刚好卡在 20 MB，还知道压完画质掉了多少。这件事现在还得手动做。
 
-- HandBrake 很好用，但它要你想清楚编码器、RF 值、preset 这些词。
-- 在线压缩网站也能用，直到你想起自己刚把私人视频传给了陌生人。
-- `ffmpeg` 当然做得到，只是没人记得那 11 个参数，而且几乎没人压完再测一遍 VMAF。
+- HandBrake 很好用，但你要先弄懂编码器、RF 值、preset 这些词。
+- 在线压缩站也能用，直到你想起自己刚把私人视频传给了陌生人。
+- `ffmpeg` 当然做得到。只是没人记得那 11 个参数，而且几乎没人压完再测一遍 VMAF。
 
-`halfsize` 补的就是这最后 5%：你输入一个目标大小，它给你一个看得懂的画质分数。
+`halfsize` 你只要给一个目标大小，它给你一个画质分数。
 
 | | halfsize | HandBrake | 在线压缩 |
 |---|---|---|---|
@@ -98,10 +99,10 @@ npx halfsize 婚礼.mp4 --to 25mb
 halfsize.exe 视频.mp4 --to 25mb
 ```
 
-另有 `halfsize-0.2.0-win-x64.zip`（33 MB），同一个程序但不带 FFmpeg：
+另有 `halfsize-0.2.0-win-x64.zip`（33 MB），同一个程序但不带 FFmpeg。
 第一次运行 `halfsize --fix`，它会把 FFmpeg 下到你的用户缓存里。
 
-这个 exe 没有代码签名（证书要钱，项目是免费的），所以 Windows 首次运行可能弹 SmartScreen 提示。
+这个 exe 没有代码签名，因为证书要钱，项目是免费的。Windows 首次运行可能弹 SmartScreen 提示。
 
 ### 有 Node.js 的话
 
@@ -186,9 +187,9 @@ npx halfsize --web
 | X / Twitter | 512 MB | `--for twitter` |
 | 其他 | 你自己写 | `--to 700mb` |
 
-邮件那两行故意更小：base64 会让附件比文件大约 37%，所以 25 MB 的邮件里塞得进的是一个
-18 MB 的 MP4。平台上限会变，`--to` 永远能覆盖预设。完整的表，包括每个上限到底算的是什么、
-每一档的实测 VMAF：[各平台文件大小上限](https://YKLovePython.github.io/halfsize/zh/file-size-limits/) ·
+邮件那两行故意更小。base64 会让附件比文件大约 37%，所以 25 MB 的邮件里塞得进的是一个 18 MB 的 MP4。
+平台上限会变，`--to` 永远能覆盖预设。完整的表，包括每个上限到底算的是什么、每一档的实测 VMAF：
+[各平台文件大小上限](https://YKLovePython.github.io/halfsize/zh/file-size-limits/) ·
 [每个目标大小能装什么](https://YKLovePython.github.io/halfsize/zh/compress-video-to-size/) ·
 [视频大小计算器](https://YKLovePython.github.io/halfsize/zh/video-size-calculator/)。
 
@@ -220,15 +221,15 @@ Claude Desktop、Cursor、VS Code）见 [MCP 服务器](https://YKLovePython.git
 
 ## 它怎么工作
 
-1. **探测。** 读取时长、分辨率、帧率、音频码率、旋转信息、HDR 标记。
-2. **算预算。** 总码率 = 目标字节 × 8 ÷ 时长，减掉音频，再留一点容器开销。
-3. **选分辨率。** 从原分辨率开始，沿着 2160p → 240p 的阶梯往下走，挑「按这个编码器每像素比特数
-   （H.264 0.072 bpp，H.265 0.045 bpp）刚好塞得下」的最大一档。这就是 12 倍压缩还能看的原因：
+1. 读取时长、分辨率、帧率、音频码率、旋转信息、HDR 标记。
+2. 算预算：目标字节 × 8 ÷ 时长，减掉音频，再留一点容器开销。
+3. 选分辨率。从原分辨率开始，沿 2160p 到 240p 的阶梯往下走，挑「按这个编码器的每像素比特数
+   （H.264 0.072 bpp，H.265 0.045 bpp）刚好塞得下」的最大一档。12 倍压缩还能看，靠的就是这一步：
    让编码器把有限的比特花在更少的像素上，而不是硬撑 4K。
-4. **压两遍。** `libx264` 或 `libx265` 两遍 ABR。第一遍找出哪里需要比特，第二遍把比特花在那里。
+4. 压两遍。`libx264` 或 `libx265` 两遍 ABR。第一遍找出哪里需要比特，第二遍把比特花在那里。
    输出 `yuv420p`、AAC 音频、`+faststart`，H.265 额外打 `hvc1` 标签，保证苹果设备能播。
    HLG/PQ 片源会在同一次编码里转成 SDR BT.709；不转的话，8-bit 像素还带着 HDR 标签，播出来就发灰。
-5. **证明。** 在视频里取三个采样点算 SSIM，在中间点算 VMAF，对照阈值给一句人话结论。
+5. 测量。取三个点算 SSIM，中间点算 VMAF，再把数字换成一句结论。
 
 ```
 VMAF ≥ 95  几乎看不出差别
@@ -239,7 +240,6 @@ VMAF ≥ 70  能看出损失
 ```
 
 VMAF 是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更接近人眼判断。
-它不是魔法，但比「相信我」靠谱得多。
 
 ## 各档大小到底损失多少画质
 
@@ -255,7 +255,7 @@ VMAF 是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更
 源片：60 秒、1920×1080、30fps、18 Mbps H.264（136 MB）。VMAF 在中间点对着源片测量，
 SSIM 取三个采样点。实际数字会随内容变化：新闻口播会好很多，满屏彩纸会差很多。
 
-20 MB 这一档是故意降到 720p 的：60 秒 1080p 给 2.4 Mbps，还不如把同样的比特给 720p。
+20 MB 这一档是故意降到 720p 的：60 秒 1080p 只给 2.4 Mbps，不如把同样的比特给 720p。
 想强制保分辨率就加 `--no-downscale`；播放器支持的话，`--codec h265` 能在同尺寸下多换约 30% 画质。
 
 ## 命令行参数
@@ -343,8 +343,8 @@ Debian/Ubuntu 用 `sudo apt install ffmpeg`。
 ## 常见问题
 
 **视频会被上传吗？**
-不会。压缩过程完全不联网；`halfsize` 唯一会发出的外部请求是 `--fix` 在 npm 漏下二进制时去取 FFmpeg
-本身。网页版只和 `127.0.0.1` 通信，上传的文件放在临时目录，进程退出就删掉。
+不会。压缩过程完全不联网。`halfsize` 唯一会发出的外部请求是 `--fix` 在 npm 漏下二进制时去取
+FFmpeg 本身。网页版只和 `127.0.0.1` 通信，上传的文件放在临时目录，进程退出就删掉。
 
 **Discord 发不出去，怎么压到 20 MB？**
 `npx halfsize 视频.mp4 --for discord` 会按免费档上限（2026 年底是 20 MB）压，输出就是普通 MP4，
@@ -391,7 +391,7 @@ npx halfsize *.mp4 --to 25mb
 多个输入时不能用 `--out`。
 
 **为什么叫 halfsize？**
-因为「能小多少」的诚实答案通常是「差不多一半，或者远不止一半」。它每次都会把真实数字告诉你。
+因为「能小多少」的答案通常是「差不多一半，或者远不止一半」。它每次都会把真实数字告诉你。
 
 ## 路线图
 
@@ -418,7 +418,7 @@ node bin/halfsize.mjs --web
 
 ## 许可证
 
-MIT。随便用，随便改，随便发布。
+MIT。
 
 版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 

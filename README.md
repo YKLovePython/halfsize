@@ -5,12 +5,12 @@
 <h1 align="center">halfsize</h1>
 
 <p align="center">
-  <b>Compress any video to any size. Locally. And keep the quality.</b>
+  <b>Compress any video to any size. Keep the quality.</b>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/halfsize"><img alt="npm" src="https://img.shields.io/npm/v/halfsize?color=b6f36a"></a>
-  <a href="https://www.npmjs.com/package/halfsize"><img alt="downloads" src="https://img.shields.io/npm/dm/halfsize?color=b6f36a"></a>
+  <a href="https://www.npmjs.com/package/halfsize"><img alt="downloads" src="https://img.shields.io/npm/dt/halfsize?color=b6f36a"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-b6f36a"></a>
   <a href="https://github.com/YKLovePython/halfsize/actions/workflows/test.yml"><img alt="tests" src="https://github.com/YKLovePython/halfsize/actions/workflows/test.yml/badge.svg"></a>
   <img alt="node" src="https://img.shields.io/badge/node-%3E%3D18-b6f36a">
@@ -27,20 +27,20 @@
 </p>
 
 <p align="center">
-  <sub>As featured in <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a> · 3,000+ downloads on npm</sub>
+  <sub>Featured in <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-418.html">阮一峰《科技爱好者周刊》第 418 期</a></sub>
 </p>
 
 <p align="center">
   <b>New in 0.2.0:</b> Windows users can download one <code>halfsize.exe</code> and skip Node.js,
-  npm and the installer entirely — CLI, local web app and MCP server in one file.
+  npm and the installer entirely. CLI, local web app and MCP server in one file.
   <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">Release notes</a>
 </p>
 
 ---
 
-WeChat and Discord both stop at **20 MB**. Email chokes around the same.
-So you open a video editor, guess a bitrate, export, check the size, export again, and still
-can't tell whether the picture got worse.
+WeChat and Discord both stop at **20 MB**. Email is about the same.
+So you open a video editor, guess a bitrate, export, look at the file size, export again,
+and you still don't know how much worse the picture got.
 
 `halfsize` turns that into one command:
 
@@ -48,8 +48,8 @@ can't tell whether the picture got worse.
 npx halfsize wedding.mp4 --to 25mb
 ```
 
-It computes the bitrate, picks the resolution that actually fits, encodes twice, then measures
-the result with **SSIM** and **VMAF** so you know whether it still looks the same.
+It works out the bitrate, picks a resolution that fits, encodes twice, then measures the result
+with **SSIM** and **VMAF** so you can see what the compression cost.
 
 ```
   halfsize 0.2.0
@@ -73,14 +73,14 @@ the result with **SSIM** and **VMAF** so you know whether it still looks the sam
 
 ## Why this exists
 
-"Make it smaller" is a solved problem. **"Make it fit in exactly 20 MB, and tell me if it
-still looks right"** is the part every tool makes you guess at.
+Making a video smaller is easy. Making it land just under 20 MB, and telling you what that cost
+in quality, is still done by hand.
 
-- HandBrake is excellent, but it asks you to think in codecs, RF values, and presets.
+- HandBrake works well, but you have to think in codecs, RF values and presets.
 - Online compressors work until you remember you just uploaded a private video to a stranger.
-- `ffmpeg` can do all of this. Nobody remembers the 11 flags, and almost nobody checks VMAF afterwards.
+- `ffmpeg` can do all of it. Nobody remembers the eleven flags, and almost nobody checks VMAF afterwards.
 
-`halfsize` is the missing 5%: a target size you type, and a quality score you can read.
+`halfsize` takes a target size and gives you back a quality score.
 
 | | halfsize | HandBrake | Online compressors |
 |---|---|---|---|
@@ -104,8 +104,8 @@ halfsize.exe video.mp4 --to 25mb
 The smaller `halfsize-0.2.0-win-x64.zip` (33 MB) is the same program without FFmpeg:
 run `halfsize --fix` once and it downloads FFmpeg into your user cache.
 
-The executable is not code-signed — a certificate costs money and this project is free —
-so Windows may show a SmartScreen warning on first launch.
+The executable is not code-signed, because a certificate costs money and this project is free.
+Windows may show a SmartScreen warning on first launch.
 
 ### With Node.js
 
@@ -160,9 +160,9 @@ The same compression runs in GitHub Actions, and the quality report lands in the
 npx halfsize --web
 ```
 
-Opens `http://127.0.0.1:4174` — drag a video in, pick 20 MB / 16 MB / 5 MB or type
-your own limit, and watch the encode. The file goes to a temporary folder **on your own
-machine**; nothing is sent anywhere.
+Opens `http://127.0.0.1:4174`. Drag a video in, pick 20 MB / 16 MB / 5 MB or type your own
+limit, and watch the encode. The file goes to a temporary folder **on your own machine**.
+Nothing is sent anywhere.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/YKLovePython/halfsize/main/docs/screenshot.webp" width="860" alt="halfsize local web app showing 23.2 MB compressed to 1.99 MB with VMAF 84.4">
@@ -193,7 +193,7 @@ Step-by-step guides with measured quality numbers:
 | X / Twitter | 512 MB | `--for twitter` |
 | Anything else | whatever you type | `--to 700mb` |
 
-The email rows are smaller on purpose: base64 makes the attachment about 37% bigger than the
+The email rows are smaller on purpose. Base64 makes the attachment about 37% bigger than the
 file, so an 18 MB MP4 is what fits in a 25 MB message. Caps change; `--to` always overrides the
 preset. Full table, with what each cap counts and the measured VMAF at each size:
 [size limits by platform](https://YKLovePython.github.io/halfsize/file-size-limits/) ·
@@ -225,25 +225,25 @@ If your client speaks MCP instead, halfsize is also a single-tool MCP server:
 ```
 
 That gives the agent one tool, `compress_video(input, target, output?, codec?, verify?)`,
-backed by the same CLI and the same JSON report. It is stdio only: no port, no daemon,
-nothing listening. Per-client setup (Claude Code, Claude Desktop, Cursor, VS Code) is on
+backed by the same CLI and the same JSON report. It speaks stdio only; nothing listens on a port.
+Per-client setup (Claude Code, Claude Desktop, Cursor, VS Code) is on
 [MCP server](https://YKLovePython.github.io/halfsize/mcp/).
 
 ## How it works
 
-1. **Probe.** Read duration, resolution, frame rate, audio bitrate, rotation, and HDR metadata.
-2. **Budget.** Total bitrate = target bytes × 8 ÷ duration, minus audio, minus a small
-   container overhead.
-3. **Pick a resolution.** Walk a ladder from the source size down to 240p and choose the
-   largest one whose pixels fit the budget at that codec's bits-per-pixel target
-   (H.264: 0.072 bpp, H.265: 0.045 bpp). This is why a 12× shrink still looks reasonable:
-   the encoder gets to spend its bits on fewer pixels.
-4. **Encode twice.** Two-pass ABR with `libx264` or `libx265`. Pass one learns where the bits
-   are needed; pass two spends them. Output is `yuv420p`, AAC audio, `+faststart`, and tagged
-   `hvc1` for H.265 so it plays on Apple devices. HLG/PQ sources are tone-mapped to SDR BT.709
-   in the same pass; without that, 8-bit pixels keep their HDR tags and look grey.
-5. **Prove it.** Sample three points in the video, compute SSIM at each, and VMAF at the
-   midpoint. Compare against thresholds and print a verdict in plain language.
+1. Read duration, resolution, frame rate, audio bitrate, rotation and HDR metadata.
+2. Work out the budget: target bytes × 8 ÷ duration, minus audio, minus a little for container
+   overhead.
+3. Pick a resolution. Walk a ladder from the source size down to 240p and take the largest rung
+   whose pixels fit the budget at that codec's bits per pixel (H.264: 0.072, H.265: 0.045).
+   A 12× shrink still looks reasonable because the encoder gets to spend its bits on fewer
+   pixels, instead of keeping 4K and starving it.
+4. Encode twice. Two-pass ABR with `libx264` or `libx265`. Pass one learns where the bits are
+   needed; pass two spends them. Output is `yuv420p`, AAC audio, `+faststart`, and tagged
+   `hvc1` for H.265 so it plays on Apple devices. HLG and PQ sources are tone-mapped to SDR
+   BT.709 in the same pass; without that, 8-bit pixels keep their HDR tags and look grey.
+5. Measure. Sample three points for SSIM and the midpoint for VMAF, then turn the numbers into
+   a verdict.
 
 ```
 VMAF ≥ 95  indistinguishable
@@ -253,8 +253,8 @@ VMAF ≥ 70  visible loss
 below 70   clearly degraded
 ```
 
-VMAF is Netflix's perceptual metric; it correlates with human judgement far better than PSNR
-or bitrate. It is not magic, but it is a much better answer than "trust me".
+VMAF is Netflix's perceptual metric. It tracks human judgement much better than PSNR or a
+bitrate number.
 
 ## What each size costs
 
@@ -364,7 +364,7 @@ A failed binary download no longer aborts the install: halfsize still starts and
 ## FAQ
 
 **Does my video get uploaded?**
-No. Compressing a video never touches the network: the only outbound request halfsize ever
+No. Compressing a video never touches the network. The only outbound request halfsize ever
 makes is `--fix` downloading FFmpeg itself when npm skipped it. The web app talks only to
 `127.0.0.1`, and uploaded files go to a temp directory that is deleted when the process exits.
 
@@ -379,16 +379,16 @@ still, pass `--to 10mb` (or any size) instead.
 
 **How many minutes of video fit in 20 MB?**
 About two minutes at 1.2 Mbps, which is normal 720p. Five minutes only works at 400 kbps
-(low-motion 540p), and ten minutes leaves 133 kbps — that is a slideshow, not video. Since 0.1.9
-the tool does that arithmetic before encoding and reports the smallest size the duration can hold,
-so you find out in a second instead of ten minutes.
+(low-motion 540p), and ten minutes leaves 133 kbps, which is a slideshow rather than video.
+Since 0.1.9 the tool does that arithmetic before encoding and reports the smallest size the
+duration can hold, so you find out in a second instead of ten minutes.
 
 **Why does my iPhone video turn grey after compressing?**
 Because it is HDR. iPhone 12 and later record HLG by default, and older tools re-encode those
-values as ordinary 8-bit video while keeping the HDR tag, so players show it flat and washed out.
-halfsize detects HLG and PQ and converts to SDR BT.709 inside the same encode pass, including the
-quality measurement, so the output looks like what you saw on the phone. On a version before 0.1.9,
-upgrade instead of tuning bitrate.
+values as ordinary 8-bit video while keeping the HDR tag, so players show it flat and washed
+out. halfsize detects HLG and PQ and converts to SDR BT.709 inside the same encode pass,
+including the quality measurement, so the output looks like what you saw on the phone. On a
+version before 0.1.9, upgrade instead of tuning bitrate.
 
 **Why did it lower my resolution?**
 Because 20 MB of 4K is not enough bits to look good. Lowering resolution and keeping the
@@ -396,8 +396,8 @@ bitrate per pixel sane almost always looks better than keeping 4K and starving i
 `--no-downscale` if you want to override that.
 
 **Why is the output slightly under the target, not exactly on it?**
-Container overhead and two-pass ABR both vary a little. `halfsize` aims ~3% under so it never
-overshoots a hard platform cap. In the example above it landed 0.4% under.
+Container overhead and two-pass ABR both vary a little. `halfsize` aims about 3% under so it
+never overshoots a hard platform cap. In the example above it landed 0.4% under.
 
 **H.264 or H.265?**
 H.264 plays everywhere, including old Android phones and browsers. H.265 is roughly 30% smaller
@@ -417,8 +417,8 @@ Each file gets its own plan and verdict, a failure does not stop the rest, and `
 `{ "files": [ ... ] }`. `--out` is allowed only when there is a single input.
 
 **Why "halfsize"?**
-Because the honest answer to "how much smaller will it get?" is usually "about half, or a lot
-more than half". The tool reports the real number either way.
+Because the answer to "how much smaller will it get?" is usually "about half, or a lot more
+than half". The tool reports the real number either way.
 
 ## Roadmap
 
@@ -446,10 +446,10 @@ it to a target, probes the output, and asserts the size and SSIM. No fixtures in
 
 ## License
 
-MIT. Use it, fork it, ship it.
+MIT.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ---
 
-If `halfsize` saved you from guessing a bitrate, a star helps the next person find it.
+If `halfsize` saved you a guess, a star helps the next person find it.
