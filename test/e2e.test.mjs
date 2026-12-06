@@ -250,3 +250,69 @@ test("batch: several files in one command, one JSON document", async (t) => {
     assert.ok(result.output.bytes <= targetBytes * 1.08, `${result.output.bytes} overshot`);
   }
 });
+
+function makeSmallClip(ffmpeg, name) {
+  const file = path.join(WORK, name);
+  execFileSync(
+    ffmpeg,
+    [
+      "-hide_banner", "-loglevel", "error", "-y",
+      "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=24",
+      "-t", "1.5",
+      "-c:v", "libx264", "-preset", "veryfast", "-b:v", "2M", "-pix_fmt", "yuv420p",
+      file,
+    ],
+    { windowsHide: true, stdio: "ignore", timeout: 60_000 },
+  );
+  return file;
+}
+
+test("no target falls back to quality mode instead of failing", async (t) => {
+  const { ffmpeg } = await resolveBinaries();
+  let source;
+  try {
+    source = makeSmallClip(ffmpeg, "default-mode.mp4");
+  } catch (err) {
+    if (err.code === "ETIMEDOUT") throw err;
+    t.skip("ffmpeg cannot generate test clips here");
+    return;
+  }
+
+  const stdout = execFileSync(process.execPath, [BIN, source, "--json", "--no-verify"], {
+    encoding: "utf8",
+    windowsHide: true,
+    timeout: 180_000,
+  });
+  const parsed = JSON.parse(stdout);
+  assert.equal(parsed.plan.mode, "quality");
+  assert.equal(parsed.plan.crf, 23);
+  assert.ok(fs.existsSync(parsed.output.file), "the default output should exist");
+});
+
+test("--min-vmaf exits 2 and reports the failed gate", async (t) => {
+  const { ffmpeg } = await resolveBinaries();
+  let source;
+  try {
+    source = makeSmallClip(ffmpeg, "gate.mp4");
+  } catch (err) {
+    if (err.code === "ETIMEDOUT") throw err;
+    t.skip("ffmpeg cannot generate test clips here");
+    return;
+  }
+
+  let failure = null;
+  try {
+    execFileSync(
+      process.execPath,
+      [BIN, source, "--to", "100kb", "--json", "--min-vmaf", "100"],
+      { encoding: "utf8", windowsHide: true, timeout: 180_000 },
+    );
+  } catch (err) {
+    failure = err;
+  }
+  assert.ok(failure, "a VMAF of 100 must fail the gate");
+  assert.equal(failure.status, 2, "a failed quality gate uses exit code 2");
+  const parsed = JSON.parse(failure.stdout);
+  assert.equal(parsed.qualityGate.minVmaf, 100);
+  assert.equal(parsed.qualityGate.passed, false);
+});

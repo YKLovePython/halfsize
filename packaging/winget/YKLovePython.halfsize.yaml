@@ -2,7 +2,7 @@
 # sync with a single version; the winget-pkgs PR copies this folder to
 # manifests/y/YKLovePython/halfsize/<version>/.
 PackageIdentifier: YKLovePython.halfsize
-PackageVersion: 0.2.0
+PackageVersion: 0.3.0
 DefaultLocale: en-US
 ManifestType: version
 ManifestVersion: 1.6.0

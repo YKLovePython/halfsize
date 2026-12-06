@@ -24,11 +24,16 @@ npx halfsize video.mp4 --for twitter
 npx halfsize --web
 npx halfsize --doctor
 npx halfsize --fix
+npx halfsize --install-menu
 ```
 
 Options: `--to <size>`, `--for <app>`, `--crf <n>`, `--codec h264|h265`, `--preset <name>`,
-`--out <file>`, `--no-audio`, `--no-verify`, `--no-downscale`, `--force`, `--json`, `--dry-run`,
-`--port <n>`.
+`--out <file>`, `--no-audio`, `--no-verify`, `--no-downscale`, `--force`, `--min-vmaf <n>`,
+`--json`, `--dry-run`, `--pause`, `--install-menu`, `--uninstall-menu`, `--port <n>`.
+
+`--install-menu` adds a per-user Windows right-click submenu (HKCU, no administrator prompt) with
+20 MB, 16 MB, 10 MB and CRF 23 choices; `--uninstall-menu` removes it. A video dropped on
+`halfsize.exe` with no target is compressed at CRF 23 and the console stays open.
 
 `--fix` is the repair path: it downloads FFmpeg and FFprobe when npm silently skipped the
 `ffmpeg-static` download, verifies each build against the published sha256, and caches it per user.
@@ -37,8 +42,8 @@ It tries GitHub, then the npmmirror mirror.
 ## As an MCP server
 
 `npx -y halfsize --mcp` speaks MCP over stdio (no port, no daemon) and exposes one tool,
-`compress_video(input, target, output?, codec?, verify?, dryRun?)`. It runs the same CLI and
-returns the same JSON report, including the measured VMAF/SSIM. Client config:
+`compress_video(input, target, output?, codec?, verify?, minVmaf?, dryRun?)`. It runs the same
+CLI and returns the same JSON report, including the measured VMAF/SSIM. Client config:
 
 ```json
 { "mcpServers": { "halfsize": { "command": "npx", "args": ["-y", "halfsize", "--mcp"] } } }
@@ -79,6 +84,8 @@ npx skills add YKLovePython/halfsize
 | 5 MB | 4.93 MB | 640×360 | 72.0 | visible loss |
 
 VMAF above 90 reads as "looks the same", 80–90 as "slight softening", 70–80 as "visible loss".
+`npm run benchmark` reproduces the method on a generated 30-second 720p clip at 20, 16, 10 and
+5 MB.
 
 ## Requirements
 

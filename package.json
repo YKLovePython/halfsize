@@ -1,6 +1,6 @@
 {
   "name": "halfsize",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mcpName": "io.github.YKLovePython/halfsize",
   "description": "Compress any video to an exact size (Discord or WeChat 20 MB, WhatsApp 16 MB) locally with FFmpeg and verify the quality with VMAF/SSIM.",
   "type": "module",
@@ -22,6 +22,7 @@
     "bin",
     "src",
     "web",
+    "scripts/benchmark.mjs",
     "README.md",
     "README.zh-CN.md",
     "CHANGELOG.md",
@@ -31,6 +32,7 @@
     "start": "node bin/halfsize.mjs",
     "web": "node bin/halfsize.mjs --web",
     "test": "node scripts/run-tests.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
     "build:exe": "node scripts/build-exe.mjs"
   },
   "keywords": [

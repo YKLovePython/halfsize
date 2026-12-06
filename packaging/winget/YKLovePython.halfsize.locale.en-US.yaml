@@ -1,5 +1,5 @@
 PackageIdentifier: YKLovePython.halfsize
-PackageVersion: 0.2.0
+PackageVersion: 0.3.0
 PackageLocale: en-US
 Publisher: YKLovePython
 PublisherUrl: https://github.com/YKLovePython
@@ -18,7 +18,8 @@ Description: |-
 
   The download includes FFmpeg, so nothing else has to be installed. It provides
   three ways in: a command line, a local web app (halfsize --web) and an MCP server
-  for AI agents (halfsize --mcp). Files never leave the machine.
+  for AI agents (halfsize --mcp). On Windows, halfsize --install-menu adds a
+  per-user right-click submenu for video files. Files never leave the machine.
 Moniker: halfsize
 Tags:
   - video
@@ -27,7 +28,7 @@ Tags:
   - vmaf
   - cli
   - mcp
-ReleaseNotesUrl: https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0
-ReleaseDate: 2026-11-19
+ReleaseNotesUrl: https://github.com/YKLovePython/halfsize/releases/tag/v0.3.0
+ReleaseDate: 2026-12-06
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0

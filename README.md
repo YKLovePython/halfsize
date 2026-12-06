@@ -31,9 +31,9 @@
 </p>
 
 <p align="center">
-  <b>New in 0.2.0:</b> Windows users can download one <code>halfsize.exe</code> and skip Node.js,
-  npm and the installer entirely. CLI, local web app and MCP server in one file.
-  <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">Release notes</a>
+  <b>New in 0.3.0:</b> Right-click any video on Windows to compress it to 20, 16 or 10 MB,
+  or drop a file on <code>halfsize.exe</code> and it picks a quality target itself.
+  <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.3.0">Release notes</a>
 </p>
 
 ---
@@ -52,7 +52,7 @@ It works out the bitrate, picks a resolution that fits, encodes twice, then meas
 with **SSIM** and **VMAF** so you can see what the compression cost.
 
 ```
-  halfsize 0.2.0
+  halfsize 0.3.0
 
   source.mp4
   23.2 MB  8s  1920x1080  30.00 fps  h264
@@ -94,15 +94,20 @@ in quality, is still done by hand.
 
 ### Windows, without Node.js
 
-Download **[`halfsize-0.2.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip)**
-(84 MB, includes FFmpeg), unzip it anywhere, and run:
+Download **[`halfsize-0.3.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.3.0/halfsize-0.3.0-win-x64-full.zip)**
+(82 MB, includes FFmpeg), unzip it anywhere, and run:
 
 ```bat
 halfsize.exe video.mp4 --to 25mb
 ```
 
-The smaller `halfsize-0.2.0-win-x64.zip` (33 MB) is the same program without FFmpeg:
+The smaller `halfsize-0.3.0-win-x64.zip` (33 MB) is the same program without FFmpeg:
 run `halfsize --fix` once and it downloads FFmpeg into your user cache.
+
+To add **Compress with halfsize** to the right-click menu, run `halfsize --install-menu` once.
+It writes only per-user keys under `HKCU`, needs no administrator rights, and
+`halfsize --uninstall-menu` removes them. You can also drag a video onto `halfsize.exe`:
+with no size given it uses CRF 23, and the console stays open so you can read the result.
 
 The executable is not code-signed, because a certificate costs money and this project is free.
 Windows may show a SmartScreen warning on first launch.
@@ -224,7 +229,7 @@ If your client speaks MCP instead, halfsize is also a single-tool MCP server:
 }
 ```
 
-That gives the agent one tool, `compress_video(input, target, output?, codec?, verify?)`,
+That gives the agent one tool, `compress_video(input, target, output?, codec?, verify?, minVmaf?)`,
 backed by the same CLI and the same JSON report. It speaks stdio only; nothing listens on a port.
 Per-client setup (Claude Code, Claude Desktop, Cursor, VS Code) is on
 [MCP server](https://YKLovePython.github.io/halfsize/mcp/).
@@ -276,6 +281,21 @@ At 20 MB the tool picked 720p on purpose. Sixty seconds of 1080p at 2.4 Mbps loo
 720p at the same bits. `--no-downscale` overrides that, and `--codec h265` buys roughly 30%
 more quality at the same size if your player supports it.
 
+### Reproduce the numbers
+
+The table above came from one particular clip. `npm run benchmark` lets you check the method
+on yours or on a generated one:
+
+```bash
+npm run benchmark
+npm run benchmark -- --source myclip.mp4 --targets 20,10,5
+```
+
+It builds a fixed 30-second 720p source with FFmpeg, encodes it to 20, 16, 10 and 5 MB, and
+prints the measured VMAF and SSIM using the same graph as the CLI. Nothing is uploaded and no
+fixture lives in the repo. Absolute scores move with content, so compare rows within a run
+rather than treating one clip's numbers as universal.
+
 ## CLI reference
 
 ```
@@ -291,10 +311,14 @@ halfsize <file> [options]
   --no-verify       Skip SSIM/VMAF
   --no-downscale    Never reduce resolution (the target may then be missed)
   --force           Encode even when the target is below the minimum for this duration
+  --min-vmaf <n>    Exit 2 when the measured VMAF is below n
   --json            Machine-readable result
   --dry-run         Print the plan, do not encode
+  --pause           Keep the window open after the run (for drag and drop)
   --web             Start the local web app
   --port <n>        Port for the web app (default 4174)
+  --install-menu    Add a right-click menu (Windows, current user)
+  --uninstall-menu  Remove that menu
   --doctor          Show which FFmpeg and encoders were found
   --fix             Download FFmpeg when npm skipped it
   --mcp             Run as an MCP server on stdio (for AI agents)
@@ -309,8 +333,8 @@ Sizes accept `b`, `k`/`kb`, `m`/`mb`, `g`/`gb`, with or without a space. No unit
 512 MB. Email caps apply to the base64-encoded message, so an 18 MB file is the largest
 that stays under Gmail's 25 MB. Caps change, so `--to` always overrides.
 
-Exit codes: `0` success, `1` error. `--json` returns the plan, the measured quality, and the
-target accuracy, which makes it easy to wrap in a script.
+Exit codes: `0` success, `1` error, `2` quality gate failed, `130` cancelled. `--json` returns
+the plan, the measured quality, and the target accuracy, which makes it easy to wrap in a script.
 
 ## Install notes
 
@@ -417,6 +441,19 @@ npx halfsize *.mp4 --to 25mb
 Each file gets its own plan and verdict, a failure does not stop the rest, and `--json` returns
 `{ "files": [ ... ] }`. `--out` is allowed only when there is a single input.
 
+**Can I drag a video onto the .exe?**
+On Windows, yes. Drop it on `halfsize.exe` and it compresses at CRF 23, then keeps the console
+open so the result does not disappear. Add `--to 20mb` on a shortcut if you want a size instead.
+
+**Can I add it to the right-click menu?**
+Run `halfsize --install-menu` once. It adds per-user entries for MP4, MOV, MKV, AVI, WebM, M4V
+and WMV under `HKCU`, with choices for 20, 16 and 10 MB plus CRF 23. No administrator prompt.
+`halfsize --uninstall-menu` removes them. Windows 11 keeps classic verbs under "Show more options".
+
+**Can I fail a build when quality drops?**
+Yes. `--min-vmaf 93` measures the result and exits with code `2` if VMAF is below 93. A build
+without `libvmaf` fails the gate rather than passing without evidence.
+
 **Why "halfsize"?**
 Because the answer to "how much smaller will it get?" is usually "about half, or a lot more
 than half". The tool reports the real number either way.
@@ -427,7 +464,6 @@ than half". The tool reports the real number either way.
 - A folder watcher that compresses new files as they appear
 - Subtitle and multiple audio track passthrough
 - AV1 (`libsvtav1`) when the source is already AV1-friendly
-- A single-file binary, so Node.js is not required
 
 If you want one of these, open an issue and say which. Pull requests are welcome; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -439,6 +475,7 @@ git clone https://github.com/YKLovePython/halfsize.git
 cd halfsize
 npm install
 npm test
+npm run benchmark
 node bin/halfsize.mjs --web
 ```
 

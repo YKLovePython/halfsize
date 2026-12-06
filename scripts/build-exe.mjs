@@ -45,9 +45,17 @@ No installer, no Node, no account. Unzip this folder and run halfsize.exe.
 QUICK START
   halfsize video.mp4 --to 20mb          fit Discord / WeChat / email
   halfsize video.mp4 --for whatsapp     use a platform's upload limit
+  halfsize video.mp4                    quality mode (CRF 23) when no size is given
   halfsize --web                        open the local web app
   halfsize --doctor                     check FFmpeg and hardware encoders
   halfsize --help                       everything else
+
+WINDOWS RIGHT-CLICK MENU
+  Double-click install-menu.cmd once to add "Compress with halfsize" to the
+  right-click menu for video files. It is per-user (HKCU), needs no
+  administrator rights, and uninstall-menu.cmd removes it.
+  You can also drag a video onto halfsize.exe. Without a size it uses CRF 23
+  and keeps the window open so you can read the result.
 
 The "full" build in this folder already includes ffmpeg.exe and ffprobe.exe.
 If you downloaded the small build, run this once:
@@ -151,6 +159,17 @@ async function main() {
   fs.copyFileSync(exe, path.join(stage, "halfsize.exe"));
   fs.copyFileSync(path.join(ROOT, "LICENSE"), path.join(stage, "LICENSE"));
   fs.writeFileSync(path.join(stage, "README.txt"), readmeText());
+  // A first-time Windows user unzips and double-clicks. Making the two menu
+  // steps into .cmd files means the feature exists without asking them to open
+  // PowerShell and type a path with spaces in it.
+  fs.writeFileSync(
+    path.join(stage, "install-menu.cmd"),
+    '@echo off\r\n"%~dp0halfsize.exe" --install-menu\r\npause\r\n',
+  );
+  fs.writeFileSync(
+    path.join(stage, "uninstall-menu.cmd"),
+    '@echo off\r\n"%~dp0halfsize.exe" --uninstall-menu\r\npause\r\n',
+  );
 
   const liteZip = path.join(BUILD, `halfsize-${pkg.version}-win-x64.zip`);
   zip(stage, liteZip);

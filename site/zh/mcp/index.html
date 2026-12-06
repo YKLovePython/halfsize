@@ -135,6 +135,7 @@
         <tr><td><code>output</code></td><td>字符串</td><td>默认是输入旁边的 <code>&lt;输入&gt;.&lt;目标&gt;.mp4</code>。</td></tr>
         <tr><td><code>codec</code></td><td><code>h264</code> | <code>h265</code></td><td>H.265 同样字节下能保住更多分辨率，代价是兼容性。</td></tr>
         <tr><td><code>verify</code></td><td>布尔</td><td>是否测 VMAF/SSIM，默认 true；设 false 更快。</td></tr>
+        <tr><td><code>minVmaf</code></td><td>数字</td><td>实测 VMAF 低于这个分数时让调用失败，例如 <code>93</code>。</td></tr>
         <tr><td><code>dryRun</code></td><td>布尔</td><td>只返回方案（码率、分辨率、警告），不编码。</td></tr>
       </tbody>
     </table>

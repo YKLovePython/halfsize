@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Schema/master/schema.json",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Compress any video to an exact size (Discord 20 MB, WhatsApp 16 MB) locally, and verify the quality with VMAF/SSIM.",
     "homepage": "https://YKLovePython.github.io/halfsize/",
     "license": "MIT",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip",
-            "hash": "37f3202490614ff316135ea0f42d7abe3bd789f0740db1b4bf9dd0116e28682e"
+            "url": "https://github.com/YKLovePython/halfsize/releases/download/v0.3.0/halfsize-0.3.0-win-x64-full.zip",
+            "hash": "6f033db95d01ec0dec7c83dead8eb85d59b8d3824982861b3ddb7b76398dd552"
         }
     },
     "bin": "halfsize.exe",

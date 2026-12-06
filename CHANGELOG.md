@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0
+
+- **The Windows download now works like an app.** `halfsize --install-menu` adds
+  a per-user right-click submenu for MP4, MOV, MKV, AVI, WebM, M4V and WMV with
+  20 MB, 16 MB, 10 MB and CRF 23 choices. It writes only `HKCU`, needs no
+  administrator prompt, and `--uninstall-menu` removes it. The ZIP also ships
+  `install-menu.cmd` and `uninstall-menu.cmd` for people who unzip and
+  double-click rather than open a terminal
+- Drop a video on `halfsize.exe` with no flags and it now compresses at CRF 23
+  instead of stopping with "Pick a target". When Explorer launched it, the
+  console stays open so the result is readable; `--pause` does the same on
+  demand. This also fixes the black window that flashed and vanished before
+- `--min-vmaf <n>` turns the quality measurement into a gate: exit code `2`
+  when VMAF is below `n`, including when the FFmpeg build has no `libvmaf` and
+  therefore cannot prove the result. `--json` includes `qualityGate`
+- `npm run benchmark` reproduces the README method on a generated 30-second
+  720p clip (or `--source yours.mp4`) and prints the measured VMAF/SSIM for
+  each target, using the same graph as the CLI
+- `--to`/`--for` with `--crf` is now rejected instead of silently letting CRF
+  win over the size target
+
 ## 0.2.0
 
 - **A Windows executable that needs nothing installed.** `halfsize.exe` bundles

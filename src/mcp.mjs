@@ -43,6 +43,12 @@ const TOOL = {
         type: "boolean",
         description: "Measure VMAF/SSIM after encoding. Defaults to true; false is faster.",
       },
+      minVmaf: {
+        type: "number",
+        minimum: 0,
+        maximum: 100,
+        description: "Fail the call when measured VMAF is below this score (for example 93).",
+      },
       dryRun: {
         type: "boolean",
         description: "Only return the plan (bitrate, resolution, warnings) without encoding.",
@@ -95,6 +101,10 @@ function describe(summary) {
   if (typeof quality.ssim === "number") measured.push(`SSIM ${quality.ssim.toFixed(3)}`);
   if (measured.length && summary.verdict?.label) measured.push(summary.verdict.label);
   if (measured.length) lines.push(`Quality: ${measured.join(", ")}.`);
+  if (summary.qualityGate && !summary.qualityGate.passed) {
+    const gate = summary.qualityGate;
+    lines.push(`Quality gate failed: ${gate.vmaf === null ? "VMAF was unavailable" : `VMAF ${gate.vmaf.toFixed(1)} is below ${gate.minVmaf}`}.`);
+  }
   if (summary.missedTarget) lines.push("Note: the encode still exceeded the target size.");
   return lines.join("\n");
 }
@@ -115,6 +125,7 @@ async function compressVideo(args) {
   if (args.output) cmd.push("--out", args.output);
   if (args.codec) cmd.push("--codec", args.codec);
   if (args.verify === false) cmd.push("--no-verify");
+  if (typeof args.minVmaf === "number") cmd.push("--min-vmaf", String(args.minVmaf));
   if (args.dryRun) cmd.push("--dry-run");
 
   const { code, out, err } = await runCli(cmd);
@@ -123,6 +134,13 @@ async function compressVideo(args) {
     summary = JSON.parse(out);
   } catch {
     // Old or broken output: fall through to the raw text below.
+  }
+  if (code === 2 && summary) {
+    return {
+      content: [{ type: "text", text: `${describe(summary)}\n\n${JSON.stringify(summary, null, 2)}` }],
+      structuredContent: summary,
+      isError: true,
+    };
   }
   if (code !== 0 || !summary) {
     const text = (err || out || `halfsize exited with code ${code}`).trim();

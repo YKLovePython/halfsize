@@ -84,10 +84,19 @@
   </p>
 
   <div class="actions">
-    <a class="button" href="https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip">下载 Windows 版（.exe）</a>
+    <a class="button" href="https://github.com/YKLovePython/halfsize/releases/download/v0.3.0/halfsize-0.3.0-win-x64-full.zip">下载 Windows 版（.exe）</a>
     <a class="button ghost" href="https://github.com/YKLovePython/halfsize">GitHub 源码</a>
   </div>
   <p class="small">一个 ZIP，不用装 Node.js，也不用装 FFmpeg：解压后运行 <code>halfsize.exe video.mp4 --to 20mb</code>。</p>
+
+  <h2>把「压缩到 20 MB」加进右键菜单</h2>
+  <p>在解压后的目录里运行一次：</p>
+  <pre><code><span class="prompt">&gt;</span> <span class="hl">halfsize.exe --install-menu</span></code></pre>
+  <p>
+    之后右键任意 MP4、MOV、MKV、AVI、WebM、M4V 或 WMV，子菜单里有 20 MB、16 MB、10 MB 和 CRF 23。
+    它只写 <code>HKCU</code> 下的当前用户键，不需要管理员权限；<code>halfsize.exe --uninstall-menu</code>
+    可以删掉。也可以直接把文件拖到 <code>halfsize.exe</code> 上，没写大小就按 CRF 23 压。
+  </p>
 
   <h2>Windows 11 到底给了什么</h2>
   <div class="table-wrap">

@@ -8,7 +8,7 @@ $toolsDir    = Split-Path -Parent $MyInvocation.MyCommand.Definition
 # there is nothing to install afterwards and no first-run download to fail.
 # Pinned by sha256 to the bytes that were attached to the GitHub release.
 $url      = "https://github.com/YKLovePython/halfsize/releases/download/v$version/halfsize-$version-win-x64-full.zip"
-$checksum = '37f3202490614ff316135ea0f42d7abe3bd789f0740db1b4bf9dd0116e28682e'
+$checksum = '6f033db95d01ec0dec7c83dead8eb85d59b8d3824982861b3ddb7b76398dd552'
 
 Install-ChocolateyZipPackage -PackageName $packageName `
                              -Url $url `

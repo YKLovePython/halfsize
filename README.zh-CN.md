@@ -31,9 +31,9 @@
 </p>
 
 <p align="center">
-  <b>0.2.0 更新：</b>Windows 用户现在只下一个 <code>halfsize.exe</code> 就能用，不用装 Node.js，不用 npm，
-  也不用安装程序。命令行、本地网页版、MCP 服务都在一个文件里。
-  <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.2.0">更新说明</a>
+  <b>0.3.0 更新：</b>Windows 上右键任意视频，就能直接压到 20、16 或 10 MB；
+  把文件拖到 <code>halfsize.exe</code> 上，它会自己选一个画质档。
+  <a href="https://github.com/YKLovePython/halfsize/releases/tag/v0.3.0">更新说明</a>
 </p>
 
 ---
@@ -51,7 +51,7 @@ npx halfsize 婚礼.mp4 --to 25mb
 把压缩的代价写成数字。
 
 ```
-  halfsize 0.2.0
+  halfsize 0.3.0
 
   source.mp4
   23.2 MB  8s  1920x1080  30.00 fps  h264
@@ -92,15 +92,19 @@ npx halfsize 婚礼.mp4 --to 25mb
 
 ### Windows：不需要 Node.js
 
-下载 **[`halfsize-0.2.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip)**
-（84 MB，已包含 FFmpeg），解压到任意目录，然后：
+下载 **[`halfsize-0.3.0-win-x64-full.zip`](https://github.com/YKLovePython/halfsize/releases/download/v0.3.0/halfsize-0.3.0-win-x64-full.zip)**
+（82 MB，已包含 FFmpeg），解压到任意目录，然后：
 
 ```bat
 halfsize.exe 视频.mp4 --to 25mb
 ```
 
-另有 `halfsize-0.2.0-win-x64.zip`（33 MB），同一个程序但不带 FFmpeg。
+另有 `halfsize-0.3.0-win-x64.zip`（33 MB），同一个程序但不带 FFmpeg。
 第一次运行 `halfsize --fix`，它会把 FFmpeg 下到你的用户缓存里。
+
+想把「用 halfsize 压缩」加进右键菜单，运行一次 `halfsize --install-menu`。它只写 `HKCU`
+下的当前用户键，不需要管理员权限；`halfsize --uninstall-menu` 就能删掉。也可以直接把视频
+拖到 `halfsize.exe` 上：没写大小就按 CRF 23 压，窗口会停住让你看结果。
 
 这个 exe 没有代码签名，因为证书要钱，项目是免费的。Windows 首次运行可能弹 SmartScreen 提示。
 
@@ -215,7 +219,7 @@ npx skills add YKLovePython/halfsize
 }
 ```
 
-它只暴露一个工具 `compress_video(input, target, output?, codec?, verify?)`，底下跑的是同一个
+它只暴露一个工具 `compress_video(input, target, output?, codec?, verify?, minVmaf?)`，底下跑的是同一个
 CLI、同一份 JSON 报告。纯 stdio，不开端口、不起后台服务。各客户端的配置（Claude Code、
 Claude Desktop、Cursor、VS Code）见 [MCP 服务器](https://YKLovePython.github.io/halfsize/zh/mcp/)。
 
@@ -258,6 +262,19 @@ VMAF 是 Netflix 提出的感知质量指标，比 PSNR 或「码率多少」更
 20 MB 这一档是故意降到 720p 的：60 秒 1080p 只给 2.4 Mbps，不如把同样的比特给 720p。
 想强制保分辨率就加 `--no-downscale`；播放器支持的话，`--codec h265` 能在同尺寸下多换约 30% 画质。
 
+### 自己复现这些数字
+
+上面的表来自某一个具体的视频。`npm run benchmark` 让你在同一个方法下测自己的视频，或者测一段生成的素材：
+
+```bash
+npm run benchmark
+npm run benchmark -- --source 我的视频.mp4 --targets 20,10,5
+```
+
+它用 FFmpeg 生成一段固定的 30 秒 720p 素材，分别压到 20、16、10、5 MB，再用和命令行完全相同的
+VMAF/SSIM 流程测量并打印表格。不上传任何东西，仓库里也不放素材。分数会随内容变化，所以同一次运行里
+横向比较各档，别把某一段素材的分数当成通用结论。
+
 ## 命令行参数
 
 ```
@@ -273,10 +290,14 @@ halfsize <file> [options]
   --no-verify       跳过 SSIM/VMAF 检测
   --no-downscale    绝不降分辨率（可能会压不到目标）
   --force           目标低于该时长的最小值时仍然编码
+  --min-vmaf <n>    测得 VMAF 低于 n 时以退出码 2 结束
   --json            机器可读结果
   --dry-run         只打印方案，不编码
+  --pause           运行完停住窗口（拖拽启动时用）
   --web             启动本地网页版
   --port <n>        网页版端口（默认 4174）
+  --install-menu    添加右键菜单（Windows，当前用户）
+  --uninstall-menu  删除右键菜单
   --doctor          查看找到的 FFmpeg 和编码器
   --fix             在 npm 没下到 FFmpeg 时补下载
   --mcp             以 MCP 服务器方式运行（stdio，给 AI agent 用）
@@ -291,7 +312,7 @@ halfsize <file> [options]
 base64 编码后的整封邮件，所以 18 MB 的文件才是 Gmail 25 MB 限制下真正塞得进去的大小。
 平台上限会变，写死不如随时用 `--to` 覆盖。
 
-退出码：`0` 成功，`1` 出错。`--json` 会返回方案、画质测量和目标误差，方便包进脚本。
+退出码：`0` 成功，`1` 出错，`2` 画质闸门未通过，`130` 取消。`--json` 会返回方案、画质测量和目标误差，方便包进脚本。
 
 ## 安装说明
 
@@ -390,6 +411,19 @@ npx halfsize *.mp4 --to 25mb
 每个文件单独出方案和结论，某个失败不影响后面的，`--json` 返回 `{ "files": [ ... ] }`。
 多个输入时不能用 `--out`。
 
+**能把视频直接拖到 exe 上吗？**
+Windows 上可以。拖到 `halfsize.exe` 上，它会按 CRF 23 压，然后停住窗口让你看到结果。
+想指定大小，可以在快捷方式里加 `--to 20mb`。
+
+**能加进右键菜单吗？**
+运行一次 `halfsize --install-menu`。它会给 MP4、MOV、MKV、AVI、WebM、M4V、WMV 加当前用户
+（`HKCU`）的右键项，包含 20、16、10 MB 和 CRF 23 四个选择，不需要管理员权限。
+`halfsize --uninstall-menu` 可以删掉。Windows 11 会把它放在「显示更多选项」里。
+
+**能在 CI 里因为画质下降而失败吗？**
+可以。`--min-vmaf 93` 会在测完后检查 VMAF，低于 93 就以退出码 `2` 结束。FFmpeg 没有
+`libvmaf` 时同样判为失败，而不是没有证据地放行。
+
 **为什么叫 halfsize？**
 因为「能小多少」的答案通常是「差不多一半，或者远不止一半」。它每次都会把真实数字告诉你。
 
@@ -399,7 +433,6 @@ npx halfsize *.mp4 --to 25mb
 - 文件夹监听，新文件一出现就自动压
 - 字幕和多音轨原样保留
 - 源已经是 AV1 时改用 AV1（`libsvtav1`）
-- 单文件二进制，不依赖 Node.js
 
 想要哪个就开 issue 说一声。欢迎 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -410,6 +443,7 @@ git clone https://github.com/YKLovePython/halfsize.git
 cd halfsize
 npm install
 npm test
+npm run benchmark
 node bin/halfsize.mjs --web
 ```
 

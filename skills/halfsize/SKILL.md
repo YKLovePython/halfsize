@@ -42,6 +42,9 @@ npx halfsize input.mp4 --to 25mb --dry-run --json
 
 # machine-readable result (plan, accuracy, VMAF, SSIM)
 npx halfsize input.mp4 --to 25mb --json
+
+# fail with exit code 2 when the measured VMAF drops below 93
+npx halfsize input.mp4 --to 25mb --min-vmaf 93
 ```
 
 With more than one input, `--json` returns `{ "files": [ ... ] }`.
@@ -60,7 +63,7 @@ npx halfsize@latest --fix
 - `0.3% under target` — good; it deliberately aims slightly under hard caps
 - `VMAF >= 90` — looks the same; `80-90` — slight softening; `< 70` — visible loss
 - The JSON result includes `output.file`, `output.bytes`, `quality.vmaf`, `quality.ssim`,
-  `accuracy`, and `verdict`.
+  `accuracy`, `verdict`, and `qualityGate` when `--min-vmaf` was used.
 
 ## Rules
 

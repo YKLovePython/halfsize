@@ -66,6 +66,19 @@ function runMetric(bin, args, regex) {
   });
 }
 
+// A threshold, not a second opinion: the encode already happened at a fixed
+// size, so the only useful answer is pass or fail. A missing VMAF score fails
+// the gate instead of passing silently, because a build without libvmaf cannot
+// prove the quality the caller asked for.
+export function qualityGate(quality, minVmaf) {
+  if (minVmaf === undefined || minVmaf === null) return null;
+  return {
+    minVmaf,
+    vmaf: quality?.vmaf ?? null,
+    passed: quality?.vmaf !== null && quality?.vmaf !== undefined && quality.vmaf >= minVmaf,
+  };
+}
+
 export function verdict({ vmaf, ssim }) {
   if (vmaf !== null) {
     if (vmaf >= 95) return { key: "indistinguishable", label: "indistinguishable", tone: "good" };

@@ -1,5 +1,5 @@
 PackageIdentifier: YKLovePython.halfsize
-PackageVersion: 0.2.0
+PackageVersion: 0.3.0
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -7,8 +7,8 @@ NestedInstallerFiles:
     PortableCommandAlias: halfsize
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/YKLovePython/halfsize/releases/download/v0.2.0/halfsize-0.2.0-win-x64-full.zip
-    InstallerSha256: 37F3202490614FF316135EA0F42D7ABE3BD789F0740DB1B4BF9DD0116E28682E
+    InstallerUrl: https://github.com/YKLovePython/halfsize/releases/download/v0.3.0/halfsize-0.3.0-win-x64-full.zip
+    InstallerSha256: 6F033DB95D01EC0DEC7C83DEAD8EB85D59B8D3824982861B3DDB7B76398DD552
     UpgradeBehavior: install
 ManifestType: installer
 ManifestVersion: 1.6.0

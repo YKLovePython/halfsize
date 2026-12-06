@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { probe } from "./probe.mjs";
 import { planEncode, estimateBytes } from "./plan.mjs";
 import { encodeToSize } from "./encode.mjs";
-import { measureQuality, verdict } from "./quality.mjs";
+import { measureQuality, verdict, qualityGate } from "./quality.mjs";
 import { bytes, duration, bitrate, ratio, parseSize, clock } from "./human.mjs";
 import { VERSION, IS_SEA, selfCommand } from "./self.mjs";
+import { installMenu, uninstallMenu, menuInstalled, launcherParts, menuLabels } from "./winmenu.mjs";
 
 const REPO_URL = "https://github.com/YKLovePython/halfsize";
 
@@ -53,8 +54,11 @@ const HELP = `
     halfsize a.mp4 b.mp4 --to 10mb     Compress several files in a row
     halfsize <file> --to 25mb --codec h265
     halfsize <file> --crf 23           Quality-first mode
+    halfsize <file>                    Quality mode when no size is given
     halfsize --web                     Open the local app
     halfsize --web --port 8080         Use a different port
+    halfsize --install-menu            Add a right-click menu (Windows)
+    halfsize --uninstall-menu          Remove that menu
     halfsize --doctor                  Check FFmpeg and hardware encoders
     halfsize --fix                     ${IS_SEA ? "Download FFmpeg if this download has none" : "Download FFmpeg when npm skipped it"}
     halfsize --mcp                     Run as an MCP server on stdio (for AI agents)
@@ -70,8 +74,10 @@ const HELP = `
     --no-verify       Skip the SSIM/VMAF check
     --no-downscale    Never reduce resolution
     --force           Encode even when the target is below the minimum for this duration
+    --min-vmaf <n>    Fail (exit 2) when the measured VMAF is below n
     --json            Machine-readable result
     --dry-run         Print the plan, do not encode
+    --pause           Keep the window open after the run (for drag and drop)
     --port <n>        Port for --web (default 4174)
     -h, --help        Show this help
     -v, --version     Show version
@@ -133,6 +139,9 @@ function parseArgs(argv) {
     else if (a === "--doctor") args.flags.doctor = true;
     else if (a === "--fix") args.flags.fix = true;
     else if (a === "--mcp") args.flags.mcp = true;
+    else if (a === "--pause") args.flags.pause = true;
+    else if (a === "--install-menu") args.flags.installMenu = true;
+    else if (a === "--uninstall-menu") args.flags.uninstallMenu = true;
     else if (a === "--port") {
       const raw = required(argv, ++i, "--port");
       const value = Number(raw);
@@ -150,6 +159,13 @@ function parseArgs(argv) {
         throw new Error(`--crf needs a whole number between 0 and 51, not "${raw}".`);
       }
       args.flags.crf = value;
+    } else if (a === "--min-vmaf") {
+      const raw = required(argv, ++i, "--min-vmaf");
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < 0 || value > 100) {
+        throw new Error(`--min-vmaf needs a number between 0 and 100, not "${raw}".`);
+      }
+      args.flags.minVmaf = value;
     } else if (a === "--codec") {
       const value = required(argv, ++i, "--codec").toLowerCase();
       if (value !== "h264" && value !== "h265") throw new Error(`--codec must be h264 or h265, not "${value}".`);
@@ -173,8 +189,56 @@ function required(argv, index, flag) {
   return value;
 }
 
+// A console started by Explorer for a drag-and-drop or a double-click closes
+// the moment the process exits, so the user never sees the result. Detect that
+// specific launch (not every run from a terminal) and wait for Enter.
 export async function main(argv) {
   const args = parseArgs(argv);
+  const pause = args.flags.pause || shouldAutoPause(argv, args.flags);
+  try {
+    await run(args);
+  } finally {
+    if (pause && !args.flags.mcp) await waitForEnter(Boolean(args.flags.json));
+  }
+}
+
+function shouldAutoPause(argv, flags) {
+  if (!IS_SEA || process.platform !== "win32") return false;
+  if (flags.mcp || flags.pause) return false;
+  if (argv.some((arg) => String(arg).startsWith("-"))) return false;
+  return parentIsExplorer();
+}
+
+function parentIsExplorer() {
+  try {
+    const out = spawnSync("tasklist", ["/FI", `PID eq ${process.ppid}`, "/FO", "CSV", "/NH"], {
+      encoding: "utf8",
+      windowsHide: true,
+      timeout: 5000,
+    });
+    const first = String(out.stdout || "").trim().split(/\r?\n/)[0] || "";
+    return /^"?explorer\.exe"?/i.test(first);
+  } catch {
+    return false;
+  }
+}
+
+function waitForEnter(toStderr = false) {
+  if (process.env.CI || !process.stdin.isTTY) return Promise.resolve();
+  return new Promise((resolve) => {
+    const stream = toStderr ? process.stderr : process.stdout;
+    stream.write(prefersChinese() ? "\n  按回车关闭窗口..." : "\n  Press Enter to close...");
+    const done = () => {
+      process.stdin.pause();
+      resolve();
+    };
+    process.stdin.resume();
+    process.stdin.once("data", done);
+    process.stdin.once("end", done);
+  });
+}
+
+async function run(args) {
   const flags = args.flags;
 
   if (flags.version) {
@@ -187,6 +251,20 @@ export async function main(argv) {
     await serve();
     return;
   }
+  if (flags.installMenu) {
+    if (flags.help) {
+      console.log(HELP);
+      return;
+    }
+    return installContextMenu();
+  }
+  if (flags.uninstallMenu) {
+    if (flags.help) {
+      console.log(HELP);
+      return;
+    }
+    return uninstallContextMenu();
+  }
   if (flags.help || (!args._.length && !flags.web && !flags.doctor && !flags.fix)) {
     console.log(HELP);
     return;
@@ -196,9 +274,20 @@ export async function main(argv) {
   if (flags.web) return startWeb(flags.port);
 
   if (flags.to && flags.for) throw new Error("Use --to or --for, not both.");
+  if ((flags.to || flags.for) && flags.crf !== undefined) {
+    throw new Error("Use --to/--for or --crf, not both. A size target already decides the quality.");
+  }
   const platform = flags.for ? platformFor(flags.for) : null;
   if (!flags.to && !platform && flags.crf === undefined) {
-    throw new Error("Pick a target: --to 25mb, --for discord, or --crf 23 for quality mode.");
+    // A file dropped on the executable arrives with no flags at all. Asking a
+    // non-technical user to type a target is worse than picking the balanced
+    // quality mode and saying so.
+    flags.crf = 23;
+    flags.implicitQuality = true;
+  }
+  if (flags.minVmaf !== undefined) {
+    if (!flags.verify) throw new Error("--min-vmaf needs the quality check; remove --no-verify.");
+    if (flags.dryRun) throw new Error("--min-vmaf needs an encode; remove --dry-run.");
   }
   if (flags.out && args._.length > 1) {
     throw new Error("--out only works with one input file. It would overwrite itself in a batch.");
@@ -232,6 +321,7 @@ export async function main(argv) {
   }
 
   if (failed) process.exitCode = 1;
+  else if (results.some((result) => result.qualityGate && !result.qualityGate.passed)) process.exitCode = 2;
 }
 
 async function processFile(input, flags, targetBytes, platform, batch) {
@@ -308,6 +398,7 @@ async function processFile(input, flags, targetBytes, platform, batch) {
     missedTarget: Boolean(result.missedTarget),
     plan,
     quality,
+    qualityGate: qualityGate(quality, flags.minVmaf),
     verdict: verdict(quality),
     elapsedMs: result.elapsedMs,
   };
@@ -369,6 +460,9 @@ function printPlan(info, plan, flags, outPath, platform, showHeader = true) {
   console.log("");
   if (plan.mode === "size") line("target", platform ? `${bytes(plan.targetBytes)}  (${platform.label})` : bytes(plan.targetBytes));
   else line("mode", `CRF ${plan.crf}`);
+  if (flags.implicitQuality) {
+    line("note", "no size target given, using quality mode. Add --to 20mb to hit a size.");
+  }
   line(
     "plan",
     `${plan.label}  ${plan.width}x${plan.height}  ${plan.videoKbps ? bitrate(plan.videoKbps) : "auto"}  audio ${plan.audioKbps || 0} kbps  ${plan.twoPass ? "2-pass" : "1-pass"}`,
@@ -433,6 +527,11 @@ function printResult(summary, outPath, { promo = true } = {}) {
     parts.push(summary.verdict.label);
     console.log(`  ${parts.join("   ")}`);
   }
+  if (summary.qualityGate) {
+    const gate = summary.qualityGate;
+    const measured = gate.vmaf === null ? "VMAF unavailable" : `VMAF ${gate.vmaf.toFixed(1)}`;
+    console.log(`  ${gate.passed ? "ok" : "x"}  quality gate: ${measured} ${gate.passed ? ">=" : "<"} ${gate.minVmaf}`);
+  }
   console.log("");
   console.log(`  -> ${outPath}`);
   if (promo) printStarPrompt();
@@ -446,6 +545,54 @@ const SOURCE_LABEL = {
   bundled: "bundled with halfsize",
   cache: "downloaded by halfsize --fix",
 };
+
+async function installContextMenu() {
+  console.log("");
+  console.log(`  halfsize ${VERSION}`);
+  console.log("");
+  if (process.platform !== "win32") {
+    throw new Error("The right-click menu is Windows-only. On macOS and Linux, use the CLI or `halfsize --web`.");
+  }
+  if (!IS_SEA) {
+    const script = launcherParts()[1] || "";
+    // npx keeps packages in a cache that npm may prune. A menu entry pointing
+    // there would work today and fail next month, so refuse instead.
+    if (/[\\/]_npx[\\/]/i.test(script)) {
+      throw new Error("This copy is running from npx's cache and will disappear. Install it first: npm install -g halfsize");
+    }
+  }
+
+  const wasInstalled = menuInstalled();
+  const result = installMenu();
+  const labels = menuLabels();
+  console.log(`  ${wasInstalled ? "updated" : "installed"}  right-click menu for ${result.extensions.join(" ")}`);
+  console.log(`  actions    ${labels.items.map((item) => item.label).join(" / ")}`);
+  console.log("  scope      current user only (HKCU); no administrator rights needed");
+  console.log("");
+  console.log(`  Right-click a video and choose "${labels.parent}".`);
+  console.log('  Windows 11 keeps these entries under "Show more options".');
+  console.log(`  Remove it with \`${selfCommand("--uninstall-menu")}\`.`);
+  console.log("");
+
+  try {
+    const { resolveBinaries } = await import("./ffmpeg.mjs");
+    await resolveBinaries();
+  } catch {
+    console.log(`  note: FFmpeg is not available yet. Run \`${selfCommand("--fix")}\` before using the menu.`);
+    console.log("");
+  }
+}
+
+async function uninstallContextMenu() {
+  const result = uninstallMenu();
+  console.log("");
+  if (!result.removed) {
+    console.log("  no halfsize right-click entries were installed.");
+  } else {
+    console.log(`  removed    ${result.extensions.join(" ")}`);
+  }
+  console.log("");
+}
 
 async function fix() {
   const { fixBinaries, humanBytes } = await import("./fix.mjs");

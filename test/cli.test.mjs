@@ -80,6 +80,44 @@ test("help documents --for and --no-audio", () => {
   assert.match(out, /outlook/);
 });
 
+test("help documents the right-click menu, quality gate, and pause", () => {
+  const out = run(["--help"]);
+  assert.match(out, /--install-menu/);
+  assert.match(out, /--uninstall-menu/);
+  assert.match(out, /--min-vmaf/);
+  assert.match(out, /--pause/);
+});
+
+test("--min-vmaf rejects a value outside the VMAF range", () => {
+  assert.throws(
+    () => run(["video.mp4", "--to", "10mb", "--min-vmaf", "101"]),
+    (err) => err.status === 1 && /between 0 and 100/.test(err.stderr),
+  );
+});
+
+test("--min-vmaf cannot be combined with --no-verify or --dry-run", () => {
+  assert.throws(
+    () => run(["video.mp4", "--to", "10mb", "--min-vmaf", "90", "--no-verify"]),
+    (err) => err.status === 1 && /needs the quality check/.test(err.stderr),
+  );
+  assert.throws(
+    () => run(["video.mp4", "--to", "10mb", "--min-vmaf", "90", "--dry-run"]),
+    (err) => err.status === 1 && /needs an encode/.test(err.stderr),
+  );
+});
+
+test("a size target and --crf cannot silently fight over the mode", () => {
+  assert.throws(
+    () => run(["video.mp4", "--to", "10mb", "--crf", "23"]),
+    (err) => err.status === 1 && /not both/.test(err.stderr),
+  );
+});
+
+test("--pause does not wait when stdin is not a terminal", () => {
+  const out = run(["--help", "--pause"]);
+  assert.match(out, /Usage/);
+});
+
 test("help documents the promo opt-out", () => {
   const out = run(["--help"]);
   assert.match(out, /HALFSIZE_NO_PROMO/);

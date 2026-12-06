@@ -64,7 +64,7 @@
 
   <pre><code><span class="prompt">$</span> <span class="hl">npx halfsize 视频.mp4 --to 20mb</span>
 
-  halfsize 0.2.0
+  halfsize 0.3.0
   视频.mp4
   <span class="out">136 MB  60s  1920x1080  30.00 fps  h264</span>
 
@@ -150,7 +150,7 @@
     <details><summary>为什么输出比 20 MB 小？</summary><p>容器开销和码率波动很难精确预测，所以留了安全余量。想更贴近上限可以用 <code>--to 20.4mb</code>。</p></details>
     <details><summary>画质还能看吗？</summary><p>工具会给出 VMAF、SSIM 和人话结论。一分钟视频压到 20 MB 的实测是 VMAF 88.3，属于轻微变软。</p></details>
     <details><summary>能压 1080p 吗？</summary><p>加 <code>--no-downscale</code> 可以，但同码率下通常不如 720p。先用 <code>--dry-run</code> 看看方案。</p></details>
-    <details><summary>不装 Node.js 能用吗？</summary><p>Windows 能。去 releases 页面下载 <code>halfsize-0.2.0-win-x64-full.zip</code>，解压后直接运行 <code>halfsize.exe</code>，不需要 Node.js。macOS 和 Linux 走 npm，需要 Node.js 18+。两种方式都会带好 FFmpeg。</p></details>
+    <details><summary>不装 Node.js 能用吗？</summary><p>Windows 能。去 releases 页面下载 <code>halfsize-0.3.0-win-x64-full.zip</code>，解压后直接运行 <code>halfsize.exe</code>，不需要 Node.js。macOS 和 Linux 走 npm，需要 Node.js 18+。两种方式都会带好 FFmpeg。</p></details>
   </div>
 
   <h2>分平台教程</h2>

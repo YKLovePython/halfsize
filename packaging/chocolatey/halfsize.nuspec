@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>halfsize</id>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <title>halfsize</title>
     <authors>YKLovePython</authors>
     <owners>YKLovePython</owners>
@@ -43,6 +43,7 @@ The usual advice is `ffmpeg -crf 28`. That trades quality for size and leaves th
 * Platform shortcuts: `--for discord`, `--for whatsapp`, `--for wechat`, `--for email`, `--for outlook`, `--for twitter`.
 * VMAF and SSIM measured against your source, printed as a plain-language verdict.
 * A local web UI (`halfsize --web`) if you prefer a button.
+* On Windows, `halfsize --install-menu` adds a per-user right-click submenu for video files (20, 16, 10 MB, or CRF 23).
 * Batch mode, `--json` output, `--dry-run`, `--codec h265`, `--doctor`.
 * `halfsize --fix` downloads FFmpeg and verifies it against the published sha256 when the npm install skipped it.
 * `halfsize --mcp` exposes a single `compress_video` tool to MCP clients such as Claude Desktop or Cursor.

@@ -144,6 +144,7 @@
         <tr><td><code>output</code></td><td>string</td><td>Defaults to <code>&lt;input&gt;.&lt;target&gt;.mp4</code> next to the input.</td></tr>
         <tr><td><code>codec</code></td><td><code>h264</code> | <code>h265</code></td><td>H.265 keeps more resolution at the same bytes, at a compatibility cost.</td></tr>
         <tr><td><code>verify</code></td><td>boolean</td><td>Measure VMAF/SSIM. Defaults to true; false is faster.</td></tr>
+        <tr><td><code>minVmaf</code></td><td>number</td><td>Fail the call when measured VMAF is below this score, for example <code>93</code>.</td></tr>
         <tr><td><code>dryRun</code></td><td>boolean</td><td>Return the plan — bitrate, resolution, warnings — without encoding.</td></tr>
       </tbody>
     </table>

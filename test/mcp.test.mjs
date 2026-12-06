@@ -101,6 +101,7 @@ test("tools/list advertises compress_video with a usable schema", async () => {
   assert.deepEqual(tool.inputSchema.required, ["input", "target"]);
   assert.equal(tool.inputSchema.properties.input.type, "string");
   assert.equal(tool.inputSchema.properties.target.type, "string");
+  assert.equal(tool.inputSchema.properties.minVmaf.type, "number");
   assert.match(tool.description, /nothing is uploaded/i);
 });
 
