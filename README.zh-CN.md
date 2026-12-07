@@ -223,6 +223,11 @@ npx skills add YKLovePython/halfsize
 CLI、同一份 JSON 报告。纯 stdio，不开端口、不起后台服务。各客户端的配置（Claude Code、
 Claude Desktop、Cursor、VS Code）见 [MCP 服务器](https://YKLovePython.github.io/halfsize/zh/mcp/)。
 
+[![halfsize MCP server](https://glama.ai/mcp/servers/YKLovePython/halfsize/badges/score.svg)](https://glama.ai/mcp/servers/YKLovePython/halfsize)
+
+[Glama 上的条目](https://glama.ai/mcp/servers/YKLovePython/halfsize)里有工具 schema 和目录给出的质量分，
+也可以直接在浏览器里用 MCP Inspector 试。
+
 npx 直接从 npm 运行。想放在容器里的话，仓库里有 `Dockerfile`：
 
 ```bash

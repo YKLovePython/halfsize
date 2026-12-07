@@ -234,6 +234,11 @@ backed by the same CLI and the same JSON report. It speaks stdio only; nothing l
 Per-client setup (Claude Code, Claude Desktop, Cursor, VS Code) is on
 [MCP server](https://YKLovePython.github.io/halfsize/mcp/).
 
+[![halfsize MCP server](https://glama.ai/mcp/servers/YKLovePython/halfsize/badges/score.svg)](https://glama.ai/mcp/servers/YKLovePython/halfsize)
+
+The [Glama listing](https://glama.ai/mcp/servers/YKLovePython/halfsize) shows the tool schema and
+the directory's quality score, and the server can be tried in a browser with the MCP Inspector.
+
 npx runs straight from npm. If you would rather keep it in a container, the repo ships a
 `Dockerfile`:
 
