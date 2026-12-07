@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A `Dockerfile` runs the MCP server in a container, with FFmpeg from the base image
+  and no download at start-up, for clients and directories that build from source
+
 ## 0.3.0
 
 - **The Windows download now works like an app.** `halfsize --install-menu` adds

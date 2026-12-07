@@ -234,6 +234,17 @@ backed by the same CLI and the same JSON report. It speaks stdio only; nothing l
 Per-client setup (Claude Code, Claude Desktop, Cursor, VS Code) is on
 [MCP server](https://YKLovePython.github.io/halfsize/mcp/).
 
+npx runs straight from npm. If you would rather keep it in a container, the repo ships a
+`Dockerfile`:
+
+```bash
+docker build -t halfsize https://github.com/YKLovePython/halfsize.git
+docker run --rm -i -v "$PWD:/video" halfsize
+```
+
+The container reads and writes under `/video`, so run it from the folder that holds the
+video. FFmpeg comes from the base image.
+
 ## How it works
 
 1. Read duration, resolution, frame rate, audio bitrate, rotation and HDR metadata.

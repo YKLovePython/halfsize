@@ -223,6 +223,15 @@ npx skills add YKLovePython/halfsize
 CLI、同一份 JSON 报告。纯 stdio，不开端口、不起后台服务。各客户端的配置（Claude Code、
 Claude Desktop、Cursor、VS Code）见 [MCP 服务器](https://YKLovePython.github.io/halfsize/zh/mcp/)。
 
+npx 直接从 npm 运行。想放在容器里的话，仓库里有 `Dockerfile`：
+
+```bash
+docker build -t halfsize https://github.com/YKLovePython/halfsize.git
+docker run --rm -i -v "$PWD:/video" halfsize
+```
+
+容器只读写 `/video`，所以在放着视频的目录里运行。FFmpeg 由基础镜像提供。
+
 ## 它怎么工作
 
 1. 读取时长、分辨率、帧率、音频码率、旋转信息、HDR 标记。

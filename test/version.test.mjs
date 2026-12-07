@@ -41,6 +41,13 @@ test("the README sample output uses the current version", () => {
   }
 });
 
+test("the Dockerfile installs the current version", () => {
+  const text = fs.readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
+  const match = text.match(/halfsize@(\d+\.\d+\.\d+)/);
+  assert.ok(match, "Dockerfile should pin halfsize@<version>");
+  assert.equal(match[1], pkg.version, "bump the halfsize@ pin in the Dockerfile");
+});
+
 test("the published site shows the current version", () => {
   const site = path.join(ROOT, "site");
   const files = fs.readdirSync(site, { recursive: true }).filter((f) => f.endsWith(".html"));

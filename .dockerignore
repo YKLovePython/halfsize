@@ -1,0 +1,14 @@
+.git
+.github
+build
+docs
+marketing
+packaging
+site
+skills
+test
+_old_firstlook
+node_modules
+*.zip
+*.exe
+*.tgz
