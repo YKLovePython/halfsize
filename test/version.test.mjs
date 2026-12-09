@@ -41,11 +41,11 @@ test("the README sample output uses the current version", () => {
   }
 });
 
-test("the Dockerfile installs the current version", () => {
+test("the Dockerfile starts the local MCP server", () => {
   const text = fs.readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
-  const match = text.match(/halfsize@(\d+\.\d+\.\d+)/);
-  assert.ok(match, "Dockerfile should pin halfsize@<version>");
-  assert.equal(match[1], pkg.version, "bump the halfsize@ pin in the Dockerfile");
+  assert.match(text, /COPY bin \.\/bin/);
+  assert.match(text, /COPY src \.\/src/);
+  assert.match(text, /ENTRYPOINT \["node", "\/app\/bin\/halfsize\.mjs", "--mcp"\]/);
 });
 
 test("the published site shows the current version", () => {
