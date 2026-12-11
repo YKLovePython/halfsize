@@ -22,4 +22,4 @@ COPY src ./src
 # Mount the folder that holds the videos here.
 WORKDIR /video
 
-ENTRYPOINT ["node", "/app/bin/halfsize.mjs", "--mcp"]
+CMD ["node", "/app/bin/halfsize.mjs", "--mcp"]

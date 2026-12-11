@@ -45,7 +45,7 @@ test("the Dockerfile starts the local MCP server", () => {
   const text = fs.readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
   assert.match(text, /COPY bin \.\/bin/);
   assert.match(text, /COPY src \.\/src/);
-  assert.match(text, /ENTRYPOINT \["node", "\/app\/bin\/halfsize\.mjs", "--mcp"\]/);
+  assert.match(text, /CMD \["node", "\/app\/bin\/halfsize\.mjs", "--mcp"\]/);
 });
 
 test("the published site shows the current version", () => {
