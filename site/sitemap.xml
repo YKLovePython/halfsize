@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yklovepython.github.io/halfsize/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/"/>
@@ -19,19 +19,19 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/discord/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/whatsapp/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/wechat/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/wechat/"/>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/wechat/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/wechat/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/20mb/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/20mb/"/>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/20mb/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/20mb/"/>
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/offline/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/offline/"/>
@@ -71,7 +71,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/offline/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/offline/"/>
@@ -79,7 +79,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/email/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/email/"/>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/email/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/email/"/>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/twitter/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/twitter/"/>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/twitter/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/twitter/"/>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/ffmpeg-compress-to-size/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/ffmpeg-compress-to-size/"/>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/ffmpeg-compress-to-size/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/ffmpeg-compress-to-size/"/>
@@ -127,7 +127,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/handbrake-compress-to-size/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/handbrake-compress-to-size/"/>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/handbrake-compress-to-size/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/handbrake-compress-to-size/"/>
@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/halfsize-vs-ffmpeg-vs-handbrake/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/halfsize-vs-ffmpeg-vs-handbrake/"/>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/halfsize-vs-ffmpeg-vs-handbrake/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/halfsize-vs-ffmpeg-vs-handbrake/"/>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/mcp/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/mcp/"/>
@@ -167,7 +167,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/mcp/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/mcp/"/>
@@ -175,7 +175,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/file-size-limits/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/file-size-limits/"/>
@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/file-size-limits/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/file-size-limits/"/>
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/hdr-washed-out/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/hdr-washed-out/"/>
@@ -199,7 +199,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/hdr-washed-out/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/hdr-washed-out/"/>
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/compress-video-to-size/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/compress-video-to-size/"/>
@@ -215,7 +215,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/compress-video-to-size/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/compress-video-to-size/"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/compress-video-without-losing-quality/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/compress-video-without-losing-quality/"/>
@@ -231,7 +231,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/compress-video-without-losing-quality/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/compress-video-without-losing-quality/"/>
@@ -239,7 +239,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/video-size-calculator/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/video-size-calculator/"/>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/video-size-calculator/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/video-size-calculator/"/>
@@ -255,7 +255,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/video-blurry-after-sending/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/video-blurry-after-sending/"/>
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/video-blurry-after-sending/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/video-blurry-after-sending/"/>
@@ -271,7 +271,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/windows-compress-video-to-size/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yklovepython.github.io/halfsize/windows-compress-video-to-size/"/>
@@ -279,7 +279,7 @@
   </url>
   <url>
     <loc>https://yklovepython.github.io/halfsize/zh/windows-compress-video-to-size/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yklovepython.github.io/halfsize/zh/windows-compress-video-to-size/"/>
