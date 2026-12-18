@@ -2,6 +2,12 @@
 
 Thanks for wanting to help. Small, focused pull requests are the easiest to review and merge.
 
+## Questions and ideas
+
+Use [GitHub Discussions](https://github.com/YKLovePython/halfsize/discussions) for setup
+questions, preset requests, and workflows you have built. Open an issue for a reproducible bug
+with the details below.
+
 ## Good first issues
 
 - Try `halfsize` on a real video and tell us what looked wrong. A sample file plus the exact

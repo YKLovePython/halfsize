@@ -21,6 +21,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="https://YKLovePython.github.io/halfsize/zh/">官网与教程</a> ·
+  <a href="https://github.com/YKLovePython/halfsize/discussions">讨论区</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#它怎么工作">它怎么工作</a> ·
   <a href="#常见问题">常见问题</a>
@@ -377,8 +378,8 @@ Debian/Ubuntu 用 `sudo apt install ffmpeg`。
 
 ## 常见问题
 
-**视频会被上传吗？**
-不会。压缩过程完全不联网。`halfsize` 唯一会发出的外部请求是 `--fix` 在 npm 漏下二进制时去取
+**视频会被上传吗？可以离线压缩吗？**
+不会。压缩过程完全不联网，离线也能用。`halfsize` 唯一会发出的外部请求是 `--fix` 在 npm 漏下二进制时去取
 FFmpeg 本身。网页版只和 `127.0.0.1` 通信，上传的文件放在临时目录，进程退出就删掉。
 
 **Discord 发不出去，怎么压到 20 MB？**
@@ -388,6 +389,14 @@ Discord 预览能直接播。长一点的 1080p 视频通常会降到 720p，尺
 **微信提示视频太大怎么办？**
 `npx halfsize 视频.mp4 --for wechat` 会按微信聊天视频的 20 MB 上限压。还想更小就换成
 `--to 10mb`（或者任意大小）。
+
+**视频太大发不出去，该运行哪条命令？**
+先按发送平台的上限来：`npx halfsize 视频.mp4 --for discord`（20 MB）、
+`--for whatsapp`（16 MB）、`--for wechat`（20 MB）或 `--for email`（18 MB）。别的上限直接用
+`npx halfsize 视频.mp4 --to 50mb`。完整的预设见
+[各平台文件大小上限](https://YKLovePython.github.io/halfsize/zh/file-size-limits/)，
+时长和码率能不能装下可以用
+[视频大小计算器](https://YKLovePython.github.io/halfsize/zh/video-size-calculator/) 算一下。
 
 **20 MB 到底能装多长的视频？**
 1.2 Mbps 的 720p 大约两分钟。五分钟只有 400 kbps（低运动 540p）才成立，十分钟只剩 133 kbps，
@@ -429,6 +438,12 @@ npx halfsize *.mp4 --to 25mb
 Windows 上可以。拖到 `halfsize.exe` 上，它会按 CRF 23 压，然后停住窗口让你看到结果。
 想指定大小，可以在快捷方式里加 `--to 20mb`。
 
+**Windows 上不装 Node.js 能用吗？**
+能。从[最新 release](https://github.com/YKLovePython/halfsize/releases/latest) 下载
+`halfsize-0.3.0-win-x64-full.zip`（已带 FFmpeg），解压后把视频拖到 `halfsize.exe` 上，或者在
+那个目录运行 `halfsize.exe 视频.mp4 --to 20mb`。更小的 `halfsize-0.3.0-win-x64.zip` 会在首次
+使用 `halfsize --fix` 时下载 FFmpeg。
+
 **能加进右键菜单吗？**
 运行一次 `halfsize --install-menu`。它会给 MP4、MOV、MKV、AVI、WebM、M4V、WMV 加当前用户
 （`HKCU`）的右键项，包含 20、16、10 MB 和 CRF 23 四个选择，不需要管理员权限。
@@ -448,7 +463,8 @@ Windows 上可以。拖到 `halfsize.exe` 上，它会按 CRF 23 压，然后停
 - 字幕和多音轨原样保留
 - 源已经是 AV1 时改用 AV1（`libsvtav1`）
 
-想要哪个就开 issue 说一声。欢迎 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+想要哪个就开 issue，或者到 [GitHub Discussions](https://github.com/YKLovePython/halfsize/discussions)
+聊一声。欢迎 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 开发
 

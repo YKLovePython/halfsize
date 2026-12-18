@@ -21,6 +21,7 @@
 <p align="center">
   <a href="README.zh-CN.md">中文说明</a> ·
   <a href="https://YKLovePython.github.io/halfsize/">Website &amp; guides</a> ·
+  <a href="https://github.com/YKLovePython/halfsize/discussions">Discussions</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#faq">FAQ</a>
@@ -404,10 +405,11 @@ A failed binary download no longer aborts the install: halfsize still starts and
 
 ## FAQ
 
-**Does my video get uploaded?**
-No. Compressing a video never touches the network. The only outbound request halfsize ever
-makes is `--fix` downloading FFmpeg itself when npm skipped it. The web app talks only to
-`127.0.0.1`, and uploaded files go to a temp directory that is deleted when the process exits.
+**Does my video get uploaded? Can I compress a video offline?**
+No. Compressing a video never touches the network, so it works offline. The only outbound
+request halfsize ever makes is `--fix` downloading FFmpeg itself when npm skipped it. The web
+app talks only to `127.0.0.1`, and uploaded files go to a temp directory that is deleted when
+the process exits.
 
 **How do I get a video under Discord's 20 MB limit?**
 `npx halfsize clip.mp4 --for discord` targets the free-tier cap (20 MB as of late 2026) and
@@ -417,6 +419,15 @@ that resolution drop is what buys the size.
 **WeChat says the video is too large. What now?**
 `npx halfsize clip.mp4 --for wechat` targets the 20 MB chat-video cap. If you need it smaller
 still, pass `--to 10mb` (or any size) instead.
+
+**My video is too large to send. Which command should I run?**
+Start with the limit of the place you are sending it: `npx halfsize clip.mp4 --for discord`
+(20 MB), `--for whatsapp` (16 MB), `--for wechat` (20 MB), or `--for email` (18 MB). For any
+other cap use `npx halfsize clip.mp4 --to 50mb`. The
+[size limits table](https://YKLovePython.github.io/halfsize/file-size-limits/) lists every
+preset, and the
+[video size calculator](https://YKLovePython.github.io/halfsize/video-size-calculator/) works
+out whether the duration fits.
 
 **How many minutes of video fit in 20 MB?**
 About two minutes at 1.2 Mbps, which is normal 720p. Five minutes only works at 400 kbps
@@ -461,6 +472,13 @@ Each file gets its own plan and verdict, a failure does not stop the rest, and `
 On Windows, yes. Drop it on `halfsize.exe` and it compresses at CRF 23, then keeps the console
 open so the result does not disappear. Add `--to 20mb` on a shortcut if you want a size instead.
 
+**Can I use halfsize on Windows without installing Node.js?**
+Yes. Download the `halfsize-0.3.0-win-x64-full.zip` file from the
+[latest release](https://github.com/YKLovePython/halfsize/releases/latest) (it includes
+FFmpeg), unzip it, then drag a video onto `halfsize.exe` or run
+`halfsize.exe video.mp4 --to 20mb` in that folder. The smaller
+`halfsize-0.3.0-win-x64.zip` downloads FFmpeg with `halfsize --fix` on first use.
+
 **Can I add it to the right-click menu?**
 Run `halfsize --install-menu` once. It adds per-user entries for MP4, MOV, MKV, AVI, WebM, M4V
 and WMV under `HKCU`, with choices for 20, 16 and 10 MB plus CRF 23. No administrator prompt.
@@ -481,8 +499,9 @@ than half". The tool reports the real number either way.
 - Subtitle and multiple audio track passthrough
 - AV1 (`libsvtav1`) when the source is already AV1-friendly
 
-If you want one of these, open an issue and say which. Pull requests are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+If you want one of these, open an issue or start a thread in
+[GitHub Discussions](https://github.com/YKLovePython/halfsize/discussions) and say which. Pull
+requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Development
 
